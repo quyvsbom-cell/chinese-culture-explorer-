@@ -393,12 +393,13 @@
     var raw = window.CCE_MASTER_QUIZ_830;
     if (!window.CCE_STUDY_PATHS_12) requestHydrate("v104-quiz-pack", false);
     if (!window.CCE_V12_B2B_QUIZ) requestHydrate("v12-b2b-quiz-pack", false);
+    if (!window.CCE_V13_QUIZ_1000) requestHydrate("v13-quiz1000-pack", false);
     if (!Array.isArray(raw) || raw.length === 0) {
       return (
         '<section id="v104-quiz-830-arena" style="' + boxStyle("var(--imperial-red)") + 'margin-bottom:1.75rem;">' +
         '  <div class="editorial-kicker" style="color:var(--imperial-red);">' +
-        (enM ? "1,000 BILINGUAL ASSESSMENT BANK · LOADING" : "NGÂN HÀNG 1.000 CÂU HỎI SONG NGỮ · ĐANG TẢI") + "</div>" +
-        '  <h3 style="margin:0.35rem 0;">' + (enM ? "Loading 1,000 curated bilingual MCQs..." : "Đang nạp ngân hàng 1.000 câu hỏi trắc nghiệm học thuật Việt – Anh...") + "</h3>" +
+        (enM ? "2,000 BILINGUAL ASSESSMENT BANK · LOADING" : "NGÂN HÀNG 2.000 CÂU HỎI SONG NGỮ · ĐANG TẢI") + "</div>" +
+        '  <h3 style="margin:0.35rem 0;">' + (enM ? "Loading curated bilingual MCQs..." : "Đang nạp ngân hàng 2.000 câu hỏi trắc nghiệm học thuật Việt – Anh...") + "</h3>" +
         '  <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">' +
         (enM ? "The interactive deck will appear automatically once the assessment bundle is ready." : "Bộ đề tương tác sẽ hiển thị ngay khi gói dữ liệu hoàn tất tải.") + "</p></section>"
       );
@@ -498,6 +499,20 @@
     );
   }
 
+  var STUDY_CAT_LABELS = {
+    history: { vi: "Lịch sử & Thể chế", en: "History & Institutions" },
+    philosophy: { vi: "Triết học & Kinh điển", en: "Philosophy & Classics" },
+    traditional: { vi: "Phong tục, Kiến trúc & Ẩm thực", en: "Heritage, Crafts & Cuisine" },
+    paintings: { vi: "Quốc họa & Mỹ thuật", en: "Master Paintings & Arts" },
+    museum: { vi: "Bảo tàng Số & Cổ vật", en: "Digital Museum & Relics" },
+    library: { vi: "Thư khố & Kinh điển", en: "Classical Library" },
+    regions: { vi: "34 Tỉnh & Đô thị", en: "34 Provinces & Cities" },
+    "sino-vietnam": { vi: "Cầu nối Việt – Trung", en: "Sino-Vietnamese Bridge" },
+    business: { vi: "Thương mại & RCEP", en: "Trade & ACFTA 3.0" },
+    learning: { vi: "Học viện & Hán tự", en: "Academy & Hanzi" },
+    explore: { vi: "480 Chuyên luận", en: "480 Monographs" }
+  };
+
   function renderStudyPaths12(enM) {
     var paths = window.CCE_STUDY_PATHS_12;
     if (!Array.isArray(paths) || !paths.length) {
@@ -519,10 +534,11 @@
           '  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--jade-green);margin-bottom:0.2rem;">TRACK ' +
           String(idx + 1).padStart(2, "0") + (provs.length ? " · " + esc(provs.slice(0, 5).join(" · ")) : "") + "</div>" +
           '  <h4 style="margin:0 0 0.4rem;font-size:1.02rem;">' + esc(enM && pt.titleEn ? pt.titleEn : pt.titleVi) + "</h4>" +
-          '  <p style="margin:0 0 0.7rem;font-size:0.84rem;line-height:1.55;color:var(--text-secondary);">' + esc(pt.descriptionVi || "") + "</p>" +
+          '  <p style="margin:0 0 0.7rem;font-size:0.84rem;line-height:1.55;color:var(--text-secondary);">' + esc(enM && pt.descriptionEn ? pt.descriptionEn : (pt.descriptionVi || "")) + "</p>" +
           '  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">' +
           cats.map(function (c) {
-            return '<button type="button" class="btn btn-secondary btn-sm" style="font-size:0.75rem;" data-action="nav" data-page="' + esc(c) + '">' + esc(c) + " →</button>";
+            var lbl = (STUDY_CAT_LABELS[c] && (enM ? STUDY_CAT_LABELS[c].en : STUDY_CAT_LABELS[c].vi)) || c;
+            return '<button type="button" class="btn btn-secondary btn-sm" style="font-size:0.75rem;" data-action="nav" data-page="' + esc(c) + '">' + esc(lbl) + " →</button>";
           }).join("") +
           "  </div>" +
           "</article>"

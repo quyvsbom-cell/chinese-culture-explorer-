@@ -824,7 +824,7 @@
     searchModalOpen: false,
     activeArticleId: null,
     previousPage: "explore",
-    articleScholarMode: false, // Clean Story Mode by default; opt-in Scholar Mode
+    articleScholarMode: true, // Full Scholar Mode by default so all monograph sections render immediately
     articleDepthMode: "academic", // Legacy flag retained for compatibility
     activeTocId: "sec-hero",
     articleMobileTocOpen: false,
@@ -976,14 +976,27 @@
     const rawHist = (en && (en.historicalContext || en.historicalBackground))
       || (enMode && (art.historicalContextEn || art.historicalBackgroundEn))
       || art.historicalContext || art.historicalBackground || "";
-    const rawSections = (en && Array.isArray(en.mainContent) && en.mainContent.length)
+    const joinParagraphs = (sec, useEn) => {
+      if (!sec) return "";
+      if (useEn) {
+        if (typeof sec.bodyEn === "string" && sec.bodyEn.trim()) return sec.bodyEn;
+        if (Array.isArray(sec.paragraphsEn) && sec.paragraphsEn.length) return sec.paragraphsEn.join("\n\n");
+        if (typeof sec.contentEn === "string" && sec.contentEn.trim()) return sec.contentEn;
+      }
+      if (typeof sec.body === "string" && sec.body.trim()) return sec.body;
+      if (Array.isArray(sec.paragraphs) && sec.paragraphs.length) return sec.paragraphs.join("\n\n");
+      if (typeof sec.content === "string" && sec.content.trim()) return sec.content;
+      if (typeof sec.bodyEn === "string" && sec.bodyEn.trim()) return sec.bodyEn;
+      if (Array.isArray(sec.paragraphsEn) && sec.paragraphsEn.length) return sec.paragraphsEn.join("\n\n");
+      return "";
+    };
+    const rawSectionsSrc = (en && Array.isArray(en.mainContent) && en.mainContent.length)
       ? en.mainContent
-      : (enMode
-        ? (art.mainContent || []).map((s) => ({
-            heading: s.headingEn || s.heading,
-            body: s.bodyEn || s.body
-          }))
-        : (art.mainContent || []));
+      : (art.mainContent || []);
+    const rawSections = rawSectionsSrc.map((s) => ({
+      heading: (enMode && s.headingEn) ? s.headingEn : (s.heading || s.headingEn || ""),
+      body: joinParagraphs(s, enMode)
+    }));
     const rawTheory = (en && en.theoreticalFramework) ? en.theoreticalFramework : art.theoreticalFramework;
     const rawPrimarySources = (en && Array.isArray(en.primarySources) && en.primarySources.length)
       ? en.primarySources
@@ -995,9 +1008,17 @@
     const rawConclusion = (en && en.conclusion)
       || (enMode && (art.conclusionEn || art.conclusion))
       || (art.conclusion || art.modernRelevance || (sup && sup.conclusion) || "");
+    const extraRefs = Array.isArray(art.additionalReferences)
+      ? art.additionalReferences
+      : (typeof art.additionalReferences === "string" && art.additionalReferences.trim()
+          ? art.additionalReferences.split(/\s*;\s*/).map((s) => s.trim()).filter(Boolean)
+          : []);
+    const baseRefs = []
+      .concat(Array.isArray(art.references) ? art.references : [])
+      .concat(extraRefs);
     const rawRefs = (en && Array.isArray(en.references) && en.references.length)
       ? en.references
-      : (art.references || []);
+      : baseRefs;
     const rawCategoryModule = (en && en.categoryModule) || (ed && ed.categoryModule) || null;
     const rawHistoricalDoc = (en && en.historicalDocument) || (ed && ed.historicalDocument) || null;
     const rawPrimaryQuote = (en && en.primaryQuote) || (sup && sup.primaryQuote) || null;
@@ -1062,12 +1083,29 @@
 
   function renderSinoVnContent(sv) {
     if (!sv) return "";
-    if (typeof sv === "string") return `<p style="margin:0;line-height:1.68;">${sv}</p>`;
-    const summaryText = sv.summary || sv.text || "";
-    const pts = Array.isArray(sv.points) && sv.points.length
-      ? `<ul style="margin:0.65rem 0 0;padding-left:1.2rem;">${sv.points.map((p) => `<li style="margin-bottom:0.35rem;line-height:1.58;">${escapeHtml(p)}</li>`).join("")}</ul>`
+    if (typeof sv === "string") return `<p style="margin:0;line-height:1.68;">${formatInlineMd(sv, false)}</p>`;
+    const enMode = isEnglishUi();
+    const titleText = enMode ? (sv.titleEn || sv.titleVi || "") : (sv.titleVi || sv.titleEn || "");
+    const summaryText = enMode
+      ? (sv.en || sv.summaryEn || sv.summary || sv.text || "")
+      : (sv.vi || sv.summaryVi || sv.summary || sv.text || "");
+    const rawPts = enMode
+      ? (Array.isArray(sv.pointsEn) && sv.pointsEn.length ? sv.pointsEn : (Array.isArray(sv.points) ? sv.points : (Array.isArray(sv.parallels) ? sv.parallels : [])))
+      : (Array.isArray(sv.pointsVi) && sv.pointsVi.length ? sv.pointsVi : (Array.isArray(sv.points) ? sv.points : (Array.isArray(sv.parallels) ? sv.parallels : [])));
+    const compArr = Array.isArray(sv.comparisons) ? sv.comparisons : [];
+    const ptsHtml = rawPts.length
+      ? `<ul style="margin:0.65rem 0 0;padding-left:1.2rem;">${rawPts.map((p) => {
+          const txt = typeof p === "string" ? p : (enMode ? (p.en || p.vi || JSON.stringify(p)) : (p.vi || p.en || JSON.stringify(p)));
+          return `<li style="margin-bottom:0.35rem;line-height:1.58;">${formatInlineMd(txt, false)}</li>`;
+        }).join("")}</ul>`
       : "";
-    return `${summaryText ? `<p style="margin:0;line-height:1.68;">${escapeHtml(summaryText)}</p>` : ""}${pts}`;
+    const compHtml = compArr.length
+      ? `<ul style="margin:0.65rem 0 0;padding-left:1.2rem;">${compArr.map((c) => {
+          const line = typeof c === "string" ? c : [c.aspect || c.dimension || "", c.china || c.chinaVi || "", c.vietnam || c.vietnamVi || ""].filter(Boolean).join(" — ");
+          return `<li style="margin-bottom:0.35rem;line-height:1.58;">${formatInlineMd(line, false)}</li>`;
+        }).join("")}</ul>`
+      : "";
+    return `${titleText ? `<h4 style="margin:0 0 0.45rem;font-size:0.98rem;">${escapeHtml(titleText)}</h4>` : ""}${summaryText ? `<p style="margin:0;line-height:1.68;">${formatInlineMd(summaryText, false)}</p>` : ""}${ptsHtml}${compHtml}`;
   }
 
   function formatHanzi(simp, trad) {
@@ -1125,7 +1163,59 @@
 
   function getTermById(id) {
     const custom = (Store.getState().customFlashcards || []).find((c) => c.id === id);
-    return custom || Dictionary.find((d) => d.id === id);
+    if (custom) return custom;
+    const direct = Dictionary.find((d) => d.id === id);
+    if (direct) return direct;
+    const activeArt = Articles.find((a) => a.id === ui.activeArticleId);
+    if (activeArt) {
+      const targetNorm = String(id || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, "");
+      const tlList = [].concat(activeArt.terminologyAndLiushu || [], activeArt.terminologyGlossary || []);
+      for (let i = 0; i < tlList.length; i++) {
+        const tl = tlList[i];
+        if (!tl) continue;
+        const hz = tl.hanzi || tl.termZh || tl.term || "";
+        const pyNorm = String(tl.pinyin || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        const hvNorm = String(tl.hanViet || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        if ((tl.id && tl.id === id) || (hz && hz === id) || (pyNorm && targetNorm && (pyNorm.indexOf(targetNorm) >= 0 || targetNorm.indexOf(pyNorm) >= 0)) || (hvNorm && targetNorm && (hvNorm.indexOf(targetNorm) >= 0 || targetNorm.indexOf(hvNorm) >= 0))) {
+          return {
+            id: id,
+            hanzi: hz || id,
+            traditional: tl.traditional || tl.traditionalZh || tl.termZhTrad || tl.trad || hz || "",
+            pinyin: tl.pinyin || "",
+            hanViet: tl.hanViet || "",
+            vietnamese: tl.meaningVi || tl.explanation || tl.radicalAnalysis || tl.breakdown || "",
+            english: tl.meaningEn || tl.explanation || "",
+            liushuCategory: tl.liushuCategory || tl.liushuType || tl.liushu || "Thuật ngữ Chuyên đề",
+            context: tl.contextExample || tl.radicalAnalysisVi || tl.radicalBreakdown || ""
+          };
+        }
+      }
+      const idxTid = Array.isArray(activeArt.terminologyIds) ? activeArt.terminologyIds.indexOf(id) : -1;
+      if (idxTid >= 0 && tlList[idxTid]) {
+        const tl = tlList[idxTid];
+        return {
+          id: id,
+          hanzi: tl.hanzi || tl.termZh || tl.term || id,
+          traditional: tl.traditional || tl.traditionalZh || tl.termZhTrad || "",
+          pinyin: tl.pinyin || "",
+          hanViet: tl.hanViet || "",
+          vietnamese: tl.meaningVi || tl.explanation || tl.radicalAnalysis || "",
+          english: tl.meaningEn || tl.explanation || "",
+          liushuCategory: tl.liushuCategory || tl.liushuType || tl.liushu || "Thuật ngữ Chuyên đề"
+        };
+      }
+    }
+    const label = String(id || "").replace(/^(term-|kw-|v\d+-)/, "").replace(/-/g, " ").trim();
+    if (!label) return null;
+    return {
+      id: id,
+      hanzi: label,
+      pinyin: "",
+      hanViet: label.replace(/\b\w/g, (m) => m.toUpperCase()),
+      vietnamese: label.replace(/\b\w/g, (m) => m.toUpperCase()),
+      english: label.replace(/\b\w/g, (m) => m.toUpperCase()),
+      liushuCategory: "Khái niệm Chuyên đề"
+    };
   }
 
   const HANDSCROLL_MEDIA_KEYS = [
@@ -2177,18 +2267,29 @@
     return `
       <section id="sec-primary-sources" class="article-section">
         <h2>${enMode ? "Primary-Source Quotations &amp; Commentary" : "Trích dẫn và bình giải tư liệu gốc"}</h2>
-        ${quotes.map((q, idx) => `
+        ${quotes.map((q, idx) => {
+          const srcLabel = q.source || q.sourceTitle || q.title || q.layerLabel || q.authorOrEra || q.author || (enMode ? "Classical Canon" : "Cổ thư kinh điển");
+          const zhText = q.zh || q.hanzi || q.excerptZh || q.quoteZh || q.titleZh || "";
+          const pyText = q.pinyin || q.quotePinyin || "";
+          const hvText = q.hanViet || "";
+          const trText = (enMode
+            ? (q.translationEn || q.en || q.notesEn || q.translationVi || q.vi || q.excerptVi || q.notesVi || q.significance || q.commentary || q.contextNote)
+            : (q.translationVi || q.vi || q.excerptVi || q.notesVi || q.significance || q.commentary || q.contextNote || q.translationEn || q.en)) || "";
+          const extraNote = q.contextNote || q.note || q.commentary || q.significance || "";
+          return `
           <div class="monograph-quote-4layer">
             <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
               <span class="badge badge-outline">${enMode ? `Primary Source #${idx + 1}` : `Tư liệu gốc #${idx + 1}`}</span>
-              <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(q.source || (enMode ? "Classical Canon" : "Cổ thư kinh điển"))}</span>
+              <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(srcLabel)}</span>
             </div>
-            <div class="monograph-quote-zh">${escapeHtml(q.zh || "")} ${renderSpeakBtn(q.zh || "")}</div>
-            <div class="monograph-quote-pinyin">Pinyin: ${escapeHtml(q.pinyin || "")}</div>
-            ${q.hanViet ? `<div class="monograph-quote-hanviet">${enMode ? "Sino-Vietnamese:" : "Âm Hán – Việt:"} ${escapeHtml(q.hanViet)}</div>` : ""}
-            <p style="margin:0;font-size:0.92rem;line-height:1.6;"><strong>${enMode ? "Translation &amp; Commentary:" : "Dịch nghĩa và bình giải:"}</strong> ${escapeHtml((enMode ? (q.translationEn || q.translationVi) : q.translationVi) || "")}</p>
+            ${zhText ? `<div class="monograph-quote-zh">${escapeHtml(zhText)} ${renderSpeakBtn(zhText)}</div>` : ""}
+            ${pyText ? `<div class="monograph-quote-pinyin">Pinyin: ${escapeHtml(pyText)}</div>` : ""}
+            ${hvText ? `<div class="monograph-quote-hanviet">${enMode ? "Sino-Vietnamese:" : "Âm Hán – Việt:"} ${escapeHtml(hvText)}</div>` : ""}
+            ${trText ? `<p style="margin:0;font-size:0.92rem;line-height:1.6;"><strong>${enMode ? "Translation &amp; Commentary:" : "Dịch nghĩa và bình giải:"}</strong> ${escapeHtml(trText)}</p>` : ""}
+            ${extraNote && extraNote !== trText && extraNote !== srcLabel ? `<p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--text-secondary);line-height:1.55;">${escapeHtml(extraNote)}</p>` : ""}
           </div>
-        `).join("")}
+        `;
+        }).join("")}
       </section>
     `;
   }
@@ -2196,29 +2297,34 @@
   function renderMonographLiushuGrid(terms = [], enTerms = []) {
     if (!Array.isArray(terms) || !terms.length) return "";
     const enMode = isEnglishUi();
-    const enMap = new Map((enTerms || []).map((et) => [et.hanzi, et]));
+    const enMap = new Map((enTerms || []).map((et) => [et.hanzi || et.termZh || et.term, et]));
     return `
       <section id="sec-liushu-terminology" class="article-section">
         <h2>${enMode ? `Core Terminology &amp; Liushu Analysis (${terms.length} Terms)` : `Thuật ngữ chuyên đề và chiết tự Lục thư (${terms.length} từ khóa)`}</h2>
         <div class="liushu-grid">
           ${terms.map((t) => {
-            const matched = Dictionary.find((d) => d.hanzi === t.hanzi || d.id === t.id);
-            const enInfo = enMap.get(t.hanzi);
+            const hz = t.hanzi || t.termZh || t.term || "";
+            const trad = t.traditional || t.traditionalZh || t.termZhTrad || t.trad || "";
+            const liushu = t.liushuCategory || t.liushuType || t.liushuTypeVi || t.liushu || "Liushu";
+            const rad = t.radicalAnalysis || t.radicalAnalysisVi || t.radicalBreakdown || t.breakdown || t.analysis || (enMode ? t.liushuExplanationEn : t.liushuExplanationVi) || (!t.meaningVi ? t.explanation : "") || "";
+            const meanVi = t.meaningVi || t.explanation || "";
+            const matched = Dictionary.find((d) => d.hanzi === hz || d.id === t.id);
+            const enInfo = enMap.get(hz);
             const meanEn = (enInfo && enInfo.meaningEn) || t.meaningEn || "";
             const ctxDisplay = enMode ? ((enInfo && enInfo.contextEn) || "") : (t.contextExample || "");
             return `
               <div class="liushu-chip-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
                   <div>
-                    <span class="hanzi" style="font-size:1.35rem;font-weight:800;">${escapeHtml(t.hanzi)}</span>
-                    ${t.traditional && t.traditional !== t.hanzi ? `<span class="hanzi" style="font-size:0.9rem;color:var(--text-muted);margin-left:0.25rem;">(${escapeHtml(t.traditional)})</span>` : ""}
-                    ${renderSpeakBtn(t.hanzi)}
+                    <span class="hanzi" style="font-size:1.35rem;font-weight:800;">${escapeHtml(hz)}</span>
+                    ${trad && trad !== hz ? `<span class="hanzi" style="font-size:0.9rem;color:var(--text-muted);margin-left:0.25rem;">(${escapeHtml(trad)})</span>` : ""}
+                    ${hz ? renderSpeakBtn(hz) : ""}
                   </div>
-                  <span class="liushu-badge">${escapeHtml(t.liushuCategory || "Liushu")}</span>
+                  <span class="liushu-badge">${escapeHtml(liushu)}</span>
                 </div>
                 <div style="font-size:0.84rem;color:var(--imperial-red);font-weight:700;">${escapeHtml(t.pinyin || "")}${t.hanViet ? ` • <span style="color:var(--jade-green);">${escapeHtml(t.hanViet)}</span>` : ""}</div>
-                ${!enMode && t.radicalAnalysis ? `<div style="font-size:0.8rem;color:var(--text-secondary);"><strong>Chiết tự Bộ thủ:</strong> ${escapeHtml(t.radicalAnalysis)}</div>` : ""}
-                ${!enMode && t.meaningVi ? `<div style="font-size:0.84rem;"><strong>VI:</strong> ${escapeHtml(t.meaningVi)}</div>` : ""}
+                ${rad ? `<div style="font-size:0.8rem;color:var(--text-secondary);"><strong>${enMode ? "Component Breakdown:" : "Chiết tự Bộ thủ:"}</strong> ${escapeHtml(rad)}</div>` : ""}
+                ${!enMode && meanVi ? `<div style="font-size:0.84rem;"><strong>VI:</strong> ${escapeHtml(meanVi)}</div>` : ""}
                 ${meanEn ? `<div style="font-size:${enMode ? "0.84rem" : "0.78rem"};color:${enMode ? "var(--text-primary)" : "var(--text-muted)"};"><strong>${enMode ? "Gloss:" : "EN:"}</strong> ${escapeHtml(meanEn)}</div>` : ""}
                 ${ctxDisplay ? `
                   <div style="background:var(--bg-subtle);padding:0.45rem 0.55rem;border-radius:6px;font-size:0.78rem;margin-top:0.2rem;">
@@ -4194,7 +4300,7 @@
                   <label for="explore-sort-select" style="font-size:0.76rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:0.3rem;">${enEx ? "Sort Order" : "Sắp xếp (Sort)"}</label>
                   <select id="explore-sort-select" class="form-select" data-action="explore-sort-change">
                     <option value="featured" ${ui.exploreSort === "featured" ? "selected" : ""}>${enEx ? "Newest & 3D Flagship First" : "Mới nhất & Tiêu điểm 3D Lên Đầu"}</option>
-                    <option value="courseOrder" ${ui.exploreSort === "courseOrder" ? "selected" : ""}>${enEx ? "Curriculum Sequence (1 → 108)" : "Trình tự Khóa học Nền tảng (1 → 108)"}</option>
+                    <option value="courseOrder" ${ui.exploreSort === "courseOrder" ? "selected" : ""}>${enEx ? "Curriculum Sequence (1 → 480)" : "Trình tự Khóa học Nền tảng (1 → 480)"}</option>
                     <option value="readTimeDesc" ${ui.exploreSort === "readTimeDesc" ? "selected" : ""}>${enEx ? "Deepest First (Read Time ↓)" : "Chuyên sâu nhất (Thời lượng ↓)"}</option>
                     <option value="readTimeAsc" ${ui.exploreSort === "readTimeAsc" ? "selected" : ""}>${enEx ? "Quickest First (Read Time ↑)" : "Đọc nhanh trước (Thời lượng ↑)"}</option>
                     <option value="titleAsc" ${ui.exploreSort === "titleAsc" ? "selected" : ""}>${enEx ? "Alphabetical (A → Z)" : "Bảng chữ cái (A → Z)"}</option>
@@ -4564,10 +4670,11 @@
   }
 
   function classifyReferenceBucket(ref) {
-    const st = String((ref && ref.sourceType) || "").toLowerCase();
-    const au = String((ref && ref.author) || "").toLowerCase();
-    const tt = String((ref && ref.title) || "").toLowerCase();
-    const ur = String((ref && ref.url) || "").toLowerCase();
+    const isStr = typeof ref === "string";
+    const st = isStr ? "" : String((ref && ref.sourceType) || "").toLowerCase();
+    const au = isStr ? "" : String((ref && ref.author) || "").toLowerCase();
+    const tt = isStr ? ref.toLowerCase() : String((ref && ref.title) || "").toLowerCase();
+    const ur = isStr ? "" : String((ref && ref.url) || "").toLowerCase();
     const all = `${st} ${au} ${tt} ${ur}`;
 
     const isOfficial = /unesco|fao|wipo|world bank|united nations|uncitral|dpm\.org\.cn|chnmuseum|npm\.gov\.tw|gov\.cn|gov\.vn|cac\.gov|samr|mofcom|gacc|moit|palace museum|national museum|shandong museum|shaanxi history|hunan museum|quốc hội|quốc vụ viện|chính phủ|bảo tàng|di sản thế giới|di sản phi vật thể|di sản tư liệu|văn bản pháp|quy phạm pháp|hiệp định|công ước|chiến lược quốc gia|nghị quyết|cổng thông tin chính phủ|thống kê quốc gia|cục hải quan|đại sứ quán|nia\.gov\.cn|mca\.gov\.cn/.test(all);
@@ -4679,7 +4786,20 @@
   // ==========================================================================
   function renderArticlePage() {
     syncArticlesRef();
-    const art = Articles.find((a) => a.id === ui.activeArticleId) || Articles[0];
+    const targetId = ui.activeArticleId;
+    const directMatch = targetId ? Articles.find((a) => a.id === targetId) : null;
+    if (targetId && !directMatch && Lazy) {
+      window._cceHydratedArtIds = window._cceHydratedArtIds || Object.create(null);
+      if (window._cceHydratedArtIds[targetId] !== "loading" && window._cceHydratedArtIds[targetId] !== "done") {
+        window._cceHydratedArtIds[targetId] = "loading";
+        Lazy.ensureMany(["compendia-intel-pack", "articles-deep-batches-pack", "articles-v3-pack", "v104-monographs-pack", "v104-mono-shard-5", "v13-mono-6a", "v13-mono-6b", "v13-mono-6c"]).then(() => {
+          window._cceHydratedArtIds[targetId] = "done";
+          syncArticlesRef();
+          if (typeof window.CCE_RENDER === "function") window.CCE_RENDER();
+        });
+      }
+    }
+    const art = directMatch || Articles[0];
     window._cceHydratedArtIds = window._cceHydratedArtIds || Object.create(null);
     const hydState = art ? window._cceHydratedArtIds[art.id] : "";
     const needsHydration = Boolean(art && (art._v104Stub || art._v23Stub || !Array.isArray(art.mainContent) || art.mainContent.length === 0));
@@ -4689,7 +4809,7 @@
         const fastPacks = (art._v104Stub && art._v104Shard)
           ? [art._v104Shard]
           : (art._v104Stub
-            ? ["v104-mono-shard-1", "v104-mono-shard-2", "v104-mono-shard-3", "v104-mono-shard-4", "v104-mono-shard-5"]
+            ? ["v104-mono-shard-1", "v104-mono-shard-2", "v104-mono-shard-3", "v104-mono-shard-4", "v104-mono-shard-5", "v13-mono-6a", "v13-mono-6b", "v13-mono-6c"]
             : ["compendia-intel-pack", "articles-deep-batches-pack", "articles-v3-pack", "v104-monographs-pack", "v104-live108-patches"]);
         Lazy.ensureMany(fastPacks).then(() => {
           syncArticlesRef();
@@ -4974,9 +5094,18 @@
                     }
                     const bodyChunkHtml = pair.map((sec, offset) => {
                       const idx = bi + offset;
+                      const headingText = cleanSecTitle(sec.heading);
+                      const bodyStr = String(sec.body || "").trim();
+                      if (!headingText && !bodyStr) return "";
+                      const parasHtml = bodyStr
+                        ? bodyStr.split(/\n{2,}/).filter((p) => p && p.trim()).map((p) => {
+                            const formatted = formatInlineMd(p.trim(), false);
+                            return `<p>${(window.CCE_LABS_EXT && window.CCE_LABS_EXT.injectInlineClassicalGloss) ? window.CCE_LABS_EXT.injectInlineClassicalGloss(formatted, enM) : formatted}</p>`;
+                          }).join("")
+                        : "";
                       return `
-                        <h3 id="sec-body-${idx}">${idx + 2}. ${cleanSecTitle(sec.heading)}</h3>
-                        <p>${(window.CCE_LABS_EXT && window.CCE_LABS_EXT.injectInlineClassicalGloss) ? window.CCE_LABS_EXT.injectInlineClassicalGloss(formatInlineMd(sec.body, false), enM) : formatInlineMd(sec.body, false)}</p>
+                        ${headingText ? `<h3 id="sec-body-${idx}">${idx + 2}. ${headingText}</h3>` : ""}
+                        ${parasHtml}
                         ${(inlineBySection[idx] || []).map((vis) => `
                           <div style="margin:1.35rem 0 1.55rem;">
                             ${renderEditorialImageFigure(vis.imageId, { callouts: vis.callouts || [], showMapMeta: isAcademic, showZoom: true })}
@@ -5407,7 +5536,7 @@
 
     const museumSubpages = [
       { id: "catalog", labelVi: "Danh mục bảo vật", labelEn: "Artifact Catalog", count: Museum.artifacts.length, render: museumCatalogHtml },
-      { id: "studio3d", labelVi: "Phòng mô hình 3D tương tác", labelEn: "Interactive 3D Studio", count: 100, render: museum3dHtml },
+      { id: "studio3d", labelVi: "Phòng mô hình 3D tương tác", labelEn: "Interactive 3D Studio", count: 212, render: museum3dHtml },
       { id: "discovery", labelVi: "Sắc tố khoáng và trưng bày", labelEn: "Pigments & Exhibition", render: museumDiscoveryHtml },
       { id: "timeline", labelVi: "Tiến trình chế tác 4.000 năm", labelEn: "4,000-Year Craft Timeline", render: museumTimelineHtml }
     ];
@@ -5425,6 +5554,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("museum", museumSubpages, { enM }) : `<section class="page-section fade-in-up"><div class="container">${museumCatalogHtml()}${museum3dHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderMuseumRelicsAndEpigraphy(enM)}</div>` : ""}
       ${window.CCE_V11_HUB ? `<div class="container">${window.CCE_V11_HUB.renderCrossPageKnowledgeStrip("museum", enM)}</div>` : ""}
     `;
   }
@@ -5968,6 +6098,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("paintings", paintingsSubpages, { enM }) : `<section class="page-section"><div class="container">${paintingsGalleryHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderPaintings88Expansion(enM)}</div>` : ""}
     `;
   }
 
@@ -6847,6 +6978,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("history", historySubpages, { enM }) : `<section class="page-section"><div class="container">${historyDynastiesHtml()}${historyEventsHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderHistoryCartography(enM)}</div>` : ""}
     `;
   }
 
@@ -7111,6 +7243,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("traditional", tradSubpages, { enM }) : `<section class="page-section"><div class="container">${renderAcademicSectionBanner("traditional")}${tradCustomsHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderTraditionalHerbsAndOpera(enM)}</div>` : ""}
     `;
   }
 
@@ -7829,6 +7962,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("regions", regionsSubpages, { enM }) : `<section class="page-section"><div class="container">${regionsAtlasHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderRegionsEncyclopedia(enM)}</div>` : ""}
       ${window.CCE_V11_HUB ? `<div class="container">${window.CCE_V11_HUB.renderCrossPageKnowledgeStrip("regions", enM)}</div>` : ""}
     `;
   }
@@ -7984,6 +8118,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("sino-vietnam", svSubpages, { enM: enSV }) : `<section class="page-section"><div class="container">${svExchangeHtml()}${svMatricesHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderSinosphereAndPaleo(enSV)}</div>` : ""}
       ${window.CCE_V11_HUB ? `<div class="container">${window.CCE_V11_HUB.renderCrossPageKnowledgeStrip("sino-vietnam", enSV)}</div>` : ""}
     `;
   }
@@ -8083,6 +8218,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("business", bizSubpages, { enM: enB }) : `<section class="page-section"><div class="container">${bizB2bHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderBusinessB2B(enB)}</div>` : ""}
       ${window.CCE_V11_HUB ? `<div class="container">${window.CCE_V11_HUB.renderCrossPageKnowledgeStrip("business", enB)}</div>` : ""}
     `;
   }
@@ -8325,6 +8461,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("library", librarySubpages, { enM: enLib }) : `<section class="page-section"><div class="container">${libClassicsHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderLibraryLiterature152(enLib)}</div>` : ""}
     `;
   }
 
@@ -8944,7 +9081,7 @@
     const enL = isEnglishUi();
     const state = Store.getState();
     const notebookCount = (state.vocabNotebook || []).length;
-    const totalQuizCnt = Math.max(1000, Array.isArray(window.CCE_MASTER_QUIZ_830) && window.CCE_MASTER_QUIZ_830.length >= 1000 ? window.CCE_MASTER_QUIZ_830.length : 1000);
+    const totalQuizCnt = Math.max(2000, Array.isArray(window.CCE_MASTER_QUIZ_830) && window.CCE_MASTER_QUIZ_830.length >= 2000 ? window.CCE_MASTER_QUIZ_830.length : 2000);
 
     const learnDashboardHtml = () => `
           ${renderAcademicSectionBanner("learning", `
@@ -9012,6 +9149,7 @@
         </div>
       </section>
       ${window.CCE_V10_DECK ? window.CCE_V10_DECK.renderDeck("learning", learningSubpages, { enM: enL }) : `<section class="page-section"><div class="container">${learnDashboardHtml()}</div></section>`}
+      ${window.CCE_V13_VIEWS ? `<div class="container">${window.CCE_V13_VIEWS.renderLearningAcademyExpansion(enL)}</div>` : ""}
       ${window.CCE_V11_HUB ? `<div class="container">${window.CCE_V11_HUB.renderCrossPageKnowledgeStrip("learning", enL)}</div>` : ""}
     `;
   }
@@ -11860,7 +11998,7 @@
         if (ui.activeMegaMenu) { ui.activeMegaMenu = null; patchHeaderOnly(); }
         syncHashFromState(`artifact=${id}`);
         if (Lazy && !Museum.artifacts.some((m) => m && m.id === id)) {
-          Lazy.ensureMany(["museum-classics-v3-pack", "v104-museum-pack"]).then(() => {
+          Lazy.ensureMany(["museum-classics-v3-pack", "v104-museum-pack", "v13-relics-pack"]).then(() => {
             if (window.CCE_V104_BRIDGE && typeof window.CCE_V104_BRIDGE.syncAll === "function") window.CCE_V104_BRIDGE.syncAll();
             renderModalsOnly();
           });
@@ -11891,7 +12029,7 @@
         if (ui.activeMegaMenu) { ui.activeMegaMenu = null; patchHeaderOnly(); }
         syncHashFromState(`painting=${id}`);
         if (Lazy && (!Paintings.masterpieces || !Paintings.masterpieces.some((p) => p && p.id === id) || !window.CCE_QUOCHOA_72_DEEP_DOSSIERS || !Object.keys(window.CCE_QUOCHOA_72_DEEP_DOSSIERS).length)) {
-          Lazy.ensureMany(["paintings-pack", "v104-paintings-pack"]).then(() => {
+          Lazy.ensureMany(["paintings-pack", "v104-paintings-pack", "v13-paintings-pack"]).then(() => {
             if (window.CCE_V104_BRIDGE && typeof window.CCE_V104_BRIDGE.syncAll === "function") window.CCE_V104_BRIDGE.syncAll();
             renderModalsOnly();
           });
@@ -12863,7 +13001,13 @@
       case "copy-citation": {
         const art = Articles.find((a) => a.id === id);
         if (art) {
-          const refTitle = art.references && art.references[0] ? art.references[0].title : "Tư liệu học thuật đối chiếu";
+          const extraFirst = Array.isArray(art.additionalReferences)
+            ? art.additionalReferences[0]
+            : (typeof art.additionalReferences === "string" && art.additionalReferences.trim()
+                ? art.additionalReferences.split(/\s*;\s*/)[0].trim()
+                : null);
+          const firstRef = (art.references && art.references[0]) || extraFirst;
+          const refTitle = firstRef ? (typeof firstRef === "string" ? firstRef : (firstRef.title || "Tư liệu học thuật đối chiếu")) : "Tư liệu học thuật đối chiếu";
           const citation = `${Brand.founderName} — ${Brand.projectFullTitle} (${Brand.copyrightNoticeShort}). "${art.titleVi} (${art.titleEn})". Chuyên mục: ${art.categoryLabel}. Tham chiếu chính: ${refTitle}.`;
           copyTextToClipboard(citation, "Đã sao chép trích dẫn chuẩn học thuật");
         }

@@ -23,7 +23,8 @@
     { id: "v7masterpieces", vi: "6 Kiệt Tác 3D (#19–#24)", en: "6 3D Masterpieces (#19–#24)" },
     { id: "v8studios", vi: "4 Studio Đương Đại (#25–#28)", en: "4 New Studios (#25–#28)" },
     { id: "v104pbr72", vi: "72 Mô hình Di sản PBR", en: "72 PBR Heritage Models" },
-    { id: "v12explode10", vi: "10 Giải Phẫu Tách Lớp 3D", en: "10 Exploded 3D Cutaways" }
+    { id: "v12explode10", vi: "10 Giải Phẫu Tách Lớp 3D", en: "10 Exploded 3D Cutaways" },
+    { id: "v13parametric102", vi: "102 Kiến Trúc & Cổ Vật Tham Số", en: "102 Parametric 3D Blueprints" }
   ];
 
   var _threeHydrating = false;
@@ -53,6 +54,8 @@
       inner = window.CCE_3D_V9_V20_STUDIOS.renderPanel(enM);
     } else if (!needs3dEngine && activeStudio === "v12explode10" && window.CCE_3D_V12_EXPLODE && window.CCE_V12_3D_SPECS) {
       inner = window.CCE_3D_V12_EXPLODE.renderPanel(enM);
+    } else if (!needs3dEngine && activeStudio === "v13parametric102" && window.CCE_3D_V13_PARAMETRIC && (window.CCE_V13_ARCH_3D_32 || window.CCE_V13_RELIC_3D_40 || window.CCE_V13_3D_SPECS_30)) {
+      inner = window.CCE_3D_V13_PARAMETRIC.renderPanel(enM);
     } else if (!needs3dEngine && (activeStudio === "relics" || activeStudio === "tiantan") && window.CCE_ARTIFACTS_3D) {
       var baseHtml = window.CCE_ARTIFACTS_3D.renderSection(enM, uiLang) + renderLauncherBar(enM);
       if (!cinemaOpen) return baseHtml;
@@ -70,7 +73,7 @@
     } else {
       if (window.CCE_LAZY && !_threeHydrating) {
         _threeHydrating = true;
-        window.CCE_LAZY.ensureMany(["3d-pack", "3d-studio-ext-pack", "v12-3d-explode-pack"]).then(function () {
+        window.CCE_LAZY.ensureMany(["3d-pack", "3d-studio-ext-pack", "v12-3d-explode-pack", "v13-3d-specs-pack"]).then(function () {
           _threeHydrating = false;
           if (typeof window.CCE_RENDER === "function") window.CCE_RENDER();
         }).catch(function () {
@@ -147,6 +150,7 @@
     if (window.CCE_3D_V8_STUDIOS) window.CCE_3D_V8_STUDIOS.initMountedCanvasIfAny();
     if (window.CCE_3D_V9_V20_STUDIOS) window.CCE_3D_V9_V20_STUDIOS.initMountedCanvasIfAny();
     if (window.CCE_3D_V12_EXPLODE) window.CCE_3D_V12_EXPLODE.initMountedCanvasIfAny();
+    if (window.CCE_3D_V13_PARAMETRIC) window.CCE_3D_V13_PARAMETRIC.initMountedCanvasIfAny();
   }
 
   function hasAny3dCanvasInDom() {
@@ -164,7 +168,8 @@
       document.getElementById("cce-3d-v7-masterpieces-canvas") ||
       document.getElementById("cce-3d-v8-studios-canvas") ||
       document.getElementById("cce-3d-v9-v19-canvas") ||
-      document.getElementById("cce-v12-explode-3d-canvas")
+      document.getElementById("cce-v12-explode-3d-canvas") ||
+      document.getElementById("cce-v13-parametric-3d-canvas")
     );
   }
 
@@ -183,6 +188,9 @@
         if (activeStudio !== "v12explode10" && window.CCE_3D_V12_EXPLODE && window.CCE_3D_V12_EXPLODE.dispose) {
           window.CCE_3D_V12_EXPLODE.dispose();
         }
+        if (activeStudio !== "v13parametric102" && window.CCE_3D_V13_PARAMETRIC && window.CCE_3D_V13_PARAMETRIC.dispose) {
+          window.CCE_3D_V13_PARAMETRIC.dispose();
+        }
         if (activeStudio === "tiantan" && window.CCE_ARTIFACTS_3D) {
           if (!window.CCE_ARTIFACTS_3D.isTiantanOpen()) window.CCE_ARTIFACTS_3D.toggleTiantan();
         } else if (activeStudio === "relics" && window.CCE_ARTIFACTS_3D && window.CCE_ARTIFACTS_3D.isTiantanOpen()) {
@@ -191,7 +199,8 @@
         var loadProm = window.CCE_LAZY ? Promise.all([
           window.CCE_LAZY.ensureBundle("3d-pack"),
           window.CCE_LAZY.ensureBundle("3d-studio-ext-pack"),
-          window.CCE_LAZY.ensureBundle("v12-3d-explode-pack")
+          window.CCE_LAZY.ensureBundle("v12-3d-explode-pack"),
+          window.CCE_LAZY.ensureBundle("v13-3d-specs-pack")
         ]) : Promise.resolve();
         loadProm.then(function () {
           if (typeof window.CCE_RENDER === "function") window.CCE_RENDER();

@@ -968,4 +968,42 @@
     },
     academicCaptionEn
   };
+
+  window.CCE_ARTICLES_EN = window.CCE_ARTICLES_EN || {};
+  if (!window.CCE_ARTICLES_EN["imperial-granaries-ever-normal-famine-relief-system"]) {
+    window.CCE_ARTICLES_EN["imperial-granaries-ever-normal-famine-relief-system"] = {
+      titleEn: "The Ever-Normal Granary System (Changpingcang): Price Stabilization & Famine Relief in East Asia",
+      introduction: "In monsoon agriculture shaped by harvest volatility, East Asian states constructed a three-tier grain reserve spanning Ever-Normal, Charity, and Community granaries.",
+      historicalContext: "Tracing origins from Li Kui and Geng Shouchang in 54 BCE through Sui-Tang Yichang and Zhu Xi's Song Shecang to over 40 million shi of Qianlong-era Qing reserves.",
+      theoreticalFramework: "Counter-cyclical buffer-stock pricing combined with an annual 30-percent drain-old-intake-new rotation audit.",
+      conclusion: "The Ever-Normal, Charity, and Community granary triad illustrates how East Asian administrations combined counter-cyclical market buffers with regional grain logistics."
+    };
+  }
+
+  const CONCLUSIONS_EN_49_64 = {
+    "merchant-ethics-xin-yi-li": "Xin-Yi-Li-Zhi norms connected Confucian ethics with multi-generational contract discipline from Sima Qian's records to Ming-Qing merchant guilds. Comparing classical creditworthiness with modern corporate governance helps Vietnamese and Chinese enterprises anchor trust in auditable institutions.",
+    "ten-merchant-guilds-huizhou-shanxi": "China's ten regional guilds, from Huizhou salt and tea traders to Shanxi remittance banks, built inter-provincial clearinghouses and equity partnerships centuries before modern corporate banking. Studying guild governance clarifies regional negotiation norms in East Asian commerce today.",
+    "maritime-merchants-fujian-guangdong": "Port networks anchored in Quanzhou, Zhangzhou, and Guangzhou linked southern Chinese coastal guilds with Hoi An, Pho Hien, and Cu Lao Pho across generations. This maritime corridor left enduring bilingual associations and cross-border trading houses that continue into modern supply chains.",
+    "artisan-kilns-to-industrial-clusters": "Transitioning from imperial Jingdezhen kilns and Jiangnan weaving workshops to specialized industrial towns in Zhejiang and Guangdong demonstrates how single-process cluster density compounds efficiency. Understanding this trajectory helps Vietnamese suppliers position complementary manufacturing links.",
+    "han-viet-phonology-middle-chinese": "Sino-Vietnamese preserves Tang-Song entering-tone codas and consonant contrasts, providing Vietnamese learners a systematic phonological bridge into literary and modern Chinese vocabulary. Pairing regular sound correspondences with vigilance toward false friends eliminates costly translation errors.",
+    "envoy-poetry-bac-hanh-tap-luc": "Vietnam's envoy poetry collections form an exceptional diplomatic archive in which Dai Viet scholar-officials demonstrated classical mastery while affirming national sovereignty. Reading these verses intertextually clarifies Vietnamese intellectual confidence along historic embassies.",
+    "comparative-timber-architecture-dougong": "Comparing multi-tier Chinese dougong brackets with Vietnamese chong ruong and storm-braced keo bay frames illustrates two climate-driven engineering responses using nail-free joinery. Indigenous hardwood selection and wind-load bracing remain instructive for contemporary timber architecture.",
+    "imperial-academies-temple-of-literature": "From the Imperial Colleges of Beijing and White Deer Grotto Academy to the Temple of Literature in Thang Long, examination and academy institutions trained East Asian civil bureaucracies. Weighing rigorous humanistic curation alongside eight-legged essay rigidity yields a balanced assessment.",
+    "solar-terms-huangdi-neijing": "Integrating the 24 Solar Terms with yin-yang physiology in the Huangdi Neijing established a seasonal observation framework tuned to agricultural cycles. Examining this heritage strictly as culinary and preventive cultural history separates practical regimen habits from unverified medical claims.",
+    "ganzhi-calendar-bazi-system": "Heavenly Stems, Earthly Branches, and lunisolar intercalation originated as practical astronomical tools for agriculture and dynastic historiography. Framing BaZi strictly within cultural history rather than fortune-telling is essential for reading classical sources accurately.",
+    "ziwei-doushu-star-architecture": "Ziwei Doushu maps symbolic star palaces onto Song-Ming bureaucratic ranks to encode folk typologies of temperament and life transitions. Comparing Southern Three-Harmony and Northern Four-Transformation schools clarifies textual lineage without endorsing fatalistic determinism.",
+    "yijing-hexagrams-strategy-timing": "Timing (Shi) and Position (Wei) in the Book of Changes establish an analytical lens for reading cyclical peaks, troughs, and structural alignment in leadership. Interpreted philosophically rather than as oracle divination, the sixty-four hexagrams train situational judgment.",
+    "suzhou-classical-gardens-aesthetics": "Suzhou literati gardens compress mountains, water, pavilions, and borrowed-view apertures into dense Jiangnan urban lots through controlled naturalism. Their spatial sequencing offers enduring lessons for quiet contemplative design in dense modern cities.",
+    "four-treasures-of-the-scholar-study": "Huzhou brushes, Huizhou pine-soot ink, Xuan paper, and Duanzhou inkstones condense a millennium of workshop craft tailored to calligraphy and ink-wash painting. Grasping paper absorbency and stone smoothness is fundamental before judging brushwork expressiveness.",
+    "lu-yu-tea-classic-evolution": "From Lu Yu's Tea Classic and Song whipped whisked tea to the 1391 Ming loose-leaf decree and Yixing clay pots, Chinese tea culture evolved alongside kiln metallurgy. Comparing these stages with Vietnamese ancient Shan snow and lotus-scented teas highlights tropical terroir identity.",
+    "guqin-zither-silent-sound-aesthetics": "With seven silk strings, abbreviated Jianzipu tablature, and an aesthetic that prizes lingering silence between tones, the guqin embodies literati restraint over technical display. The Bo Ya and Zhong Ziqi kindred-spirit motif summarizes three millennia of East Asian musical fellowship."
+  };
+  if (window.CCE_ARTICLES_EN) {
+    Object.keys(CONCLUSIONS_EN_49_64).forEach((aid) => {
+      if (window.CCE_ARTICLES_EN[aid] && !window.CCE_ARTICLES_EN[aid].conclusion) {
+        window.CCE_ARTICLES_EN[aid].conclusion = CONCLUSIONS_EN_49_64[aid];
+      }
+    });
+  }
+
 })();

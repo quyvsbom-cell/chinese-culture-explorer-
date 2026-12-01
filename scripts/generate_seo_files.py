@@ -58,14 +58,14 @@ CATEGORY_RASTER_FALLBACKS = {
 STATIC_SECTION_META = {
     "/": (
         f"{SITE_BRAND} – " + ("中越经贸与全球供应链研究平台" if IS_GLOBAL_TRADE else "中国文化探索"),
-        "Khám phá văn minh Trung Hoa: 12 Học phần, 28 mô hình 3D, 120 Lão Tự Hào, 16 hành trình di sản 240h và kho trắc nghiệm 800 câu.",
+        "Khám phá văn minh Trung Hoa: 12 Học phần, 212 mô hình 3D, 120 Lão Tự Hào, 480 chuyên luận khảo cứu, 160 quốc họa, 319 quốc bảo và 2.000 câu hỏi.",
         DEFAULT_RASTER_OG,
         "1.0",
         "weekly",
     ),
     "/explore": (
         f"Chuyên luận và mục lục tri thức — {SITE_BRAND}",
-        "Hệ thống chuyên luận lịch sử, triết học, HSK 7–9, kinh tế Việt–Trung, 16 hành trình di sản và 800 câu hỏi ôn tập.",
+        "Hệ thống 480 chuyên luận lịch sử, triết học, HSK 7–9, kinh tế Việt–Trung, 68 di sản UNESCO và 2.000 câu hỏi ôn tập.",
         "assets/images/articles/hero-hundred-schools.jpg",
         "0.9",
         "weekly",
@@ -163,7 +163,7 @@ STATIC_SECTION_META = {
     ),
     "/hoc-tap": (
         f"Từ điển Lục thư, lộ trình 60 bài và 600 câu thi — {SITE_BRAND}",
-        "150 chữ Hán Lục thư trực quan, 60 bài học tuần tự 10 Học phần, hệ thống lặp ngắt quãng SM-2 và 600 câu hỏi (150 Visual ID).",
+        "150 chữ Hán Lục thư trực quan, 60 bài học tuần tự 10 Học phần, hệ thống lặp ngắt quãng SM-2, 100 bài HSK 7–9 và 2.000 câu hỏi.",
         "assets/images/articles/hero-calligraphy-five-scripts.jpg",
         "0.8",
         "weekly",
@@ -370,10 +370,13 @@ def parse_articles(
                 }
             )
 
-    # Also parse V10.4 clean monographs (#109-#294) + V12 Shard 5 (#295-#330)
+    # Also parse V10.4 clean monographs (#109-#294) + V12 Shard 5 (#295-#330) + V13 Shards 6a/6b/6c (#331-#480)
     for extra_path, marker in [
         ("src/data/cce_v10_upgrade/cceV10Monographs294Bundle.js", "var NEW_MONOGRAPHS = "),
         ("src/data/cce_v10_upgrade/cceV10MonographsShard5.js", "var SHARD_MONOS = "),
+        ("src/data/cce_v10_upgrade/cceV10MonographsShard6a.js", "var SHARD_DATA = "),
+        ("src/data/cce_v10_upgrade/cceV10MonographsShard6b.js", "var SHARD_DATA = "),
+        ("src/data/cce_v10_upgrade/cceV10MonographsShard6c.js", "var SHARD_DATA = "),
     ]:
         v104_bundle = pathlib.Path(extra_path)
         if v104_bundle.is_file():

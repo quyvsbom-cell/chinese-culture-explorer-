@@ -755,6 +755,122 @@
       });
     });
 
+    // Expanded Thematic Archives (UNESCO 68, Cities 64, Master Paintings +88, Relics +120, Paleography 620, B2B 16, Sinosphere 48, Cartography 64, Epigraphy/Opera 120)
+    var seenIds = Object.create(null);
+    for (var si = 0; si < out.length; si++) {
+      if (out[si] && out[si].id) seenIds[out[si].id] = true;
+    }
+    var pushUnique = function (entry) {
+      if (!entry || !entry.id || seenIds[entry.id]) return;
+      seenIds[entry.id] = true;
+      out.push(entry);
+    };
+    (window.CCE_V13_UNESCO || []).forEach(function (u) {
+      pushUnique({
+        type: "regions", id: u.id,
+        title: "[UNESCO] " + (u.nameVi || u.siteCode) + (u.nameZh ? " (" + u.nameZh + ")" : ""),
+        titleEn: "[UNESCO] " + (u.nameEn || u.nameVi || u.siteCode),
+        zh: u.nameZh || "", sub: (u.country || "") + " · " + (u.yearInscribed || ""),
+        rawTitle: norm((u.nameVi || "") + " " + (u.nameEn || "") + " " + (u.nameZh || "") + " " + (u.pinyin || "")),
+        body: norm((u.architecturalAnatomyVi || "") + " " + (u.nearestHsrStation12306 || ""))
+      });
+    });
+    (window.CCE_V13_CITIES_64 || []).forEach(function (c) {
+      pushUnique({
+        type: "regions", id: c.id,
+        title: "[Đô thị Lịch sử] " + c.nameVi + " (" + (c.nameZh || "") + ")",
+        titleEn: "[Historic City] " + (c.nameEn || c.nameVi),
+        zh: c.nameZh || "", sub: (c.tier || "") + " · " + (c.hanViet || ""),
+        rawTitle: norm(c.nameVi + " " + (c.nameEn || "") + " " + (c.nameZh || "") + " " + (c.pinyin || "")),
+        body: norm((c.historicalRoleVi || "") + " " + (c.twoDayTrailVi || ""))
+      });
+    });
+    (window.CCE_V13_PAINTINGS_88 || []).forEach(function (pt) {
+      pushUnique({
+        type: "painting", id: pt.id,
+        title: "[Quốc họa #" + (pt.indexNum || "") + "] " + pt.titleVi + (pt.titleZh ? " (" + pt.titleZh + ")" : ""),
+        titleEn: "[Master Painting #" + (pt.indexNum || "") + "] " + (pt.titleEn || pt.titleVi),
+        zh: pt.titleZh || "", sub: (pt.artistVi || pt.artistZh || "") + " · " + (pt.dynasty || ""),
+        rawTitle: norm(pt.titleVi + " " + (pt.titleEn || "") + " " + (pt.titleZh || "") + " " + (pt.artistVi || "")),
+        body: norm((pt.tombstone || "") + " " + (pt.inkTechnique || ""))
+      });
+    });
+    (window.CCE_V13_RELICS_120 || []).forEach(function (rl) {
+      pushUnique({
+        type: "artifact", id: rl.id,
+        title: "[Bảo vật #" + (rl.indexNum || "") + "] " + rl.titleVi + (rl.titleZh ? " (" + rl.titleZh + ")" : ""),
+        titleEn: "[Relic #" + (rl.indexNum || "") + "] " + (rl.titleEn || rl.titleVi),
+        zh: rl.titleZh || "", sub: (rl.eraVi || "") + " · " + (rl.museumHolding || ""),
+        rawTitle: norm(rl.titleVi + " " + (rl.titleEn || "") + " " + (rl.titleZh || "") + " " + (rl.pinyin || "")),
+        body: norm((rl.materialComposition || "") + " " + (rl.culturalMeaning || ""))
+      });
+    });
+    var lit13 = window.CCE_V13_LITERATURE || {};
+    (lit13.poetryCorpus || []).concat(lit13.proseExcerpts || []).forEach(function (lt) {
+      pushUnique({
+        type: "library", id: lt.id,
+        title: "[Thi văn] " + lt.titleVi + (lt.titleZh ? " (" + lt.titleZh + ")" : ""),
+        titleEn: "[Literature] " + (lt.titleEn || lt.titleVi),
+        zh: lt.titleZh || "", sub: (lt.poetVi || lt.dynasty || ""),
+        rawTitle: norm(lt.titleVi + " " + (lt.titleEn || "") + " " + (lt.titleZh || "") + " " + (lt.poetVi || "")),
+        body: norm(lt.translationVi || lt.translationEn || "")
+      });
+    });
+    var pal13 = window.CCE_V13_PALEOGRAPHY || {};
+    (pal13.chengyuCorpus || []).forEach(function (cy) {
+      pushUnique({
+        type: "learning", id: cy.id,
+        title: "[Thành ngữ] " + cy.chengyuZh + " (" + (cy.hanViet || "") + ")",
+        titleEn: "[Idiom] " + cy.chengyuZh + " (" + (cy.pinyin || "") + ")",
+        zh: cy.chengyuZh || "", sub: cy.meaningVi || "",
+        rawTitle: norm(cy.chengyuZh + " " + (cy.pinyin || "") + " " + (cy.hanViet || "") + " " + (cy.meaningVi || "")),
+        body: norm(cy.historicalStoryVi || cy.meaningEn || "")
+      });
+    });
+    var b2b13 = window.CCE_V13_B2B_VERTICALS || {};
+    (b2b13.verticalSectors || []).forEach(function (sec) {
+      pushUnique({
+        type: "business", id: sec.id,
+        title: "[B2B] " + sec.sectorVi,
+        titleEn: "[B2B] " + (sec.sectorEn || sec.sectorVi),
+        zh: sec.sectorZh || "", sub: "HS " + (sec.hsCodePrefix || "") + " · " + (sec.hubCitiesZh || ""),
+        rawTitle: norm(sec.sectorVi + " " + (sec.sectorEn || "") + " " + (sec.sectorZh || "") + " " + (sec.hsCodePrefix || "")),
+        body: norm((sec.complianceChecklistZh || "") + " " + (sec.paymentTermsNorm || ""))
+      });
+    });
+    (window.CCE_V13_SINOSPHERE_ATLAS && window.CCE_V13_SINOSPHERE_ATLAS.entries || []).forEach(function (sn) {
+      pushUnique({
+        type: "sino-vietnam", id: sn.id,
+        title: "[Đồng Văn] " + sn.conceptVi + (sn.sharedHanzi ? " (" + sn.sharedHanzi + ")" : ""),
+        titleEn: "[Sinosphere] " + (sn.conceptEn || sn.conceptVi),
+        zh: sn.sharedHanzi || "", sub: sn.axis || "",
+        rawTitle: norm(sn.conceptVi + " " + (sn.conceptEn || "") + " " + (sn.sharedHanzi || "") + " " + (sn.axis || "")),
+        body: norm((sn.axis || ""))
+      });
+    });
+    (window.CCE_V13_CARTOGRAPHY_64 && window.CCE_V13_CARTOGRAPHY_64.maps || []).forEach(function (mp) {
+      pushUnique({
+        type: "history", id: mp.id,
+        title: "[Bản đồ] " + mp.titleVi + (mp.titleZh ? " (" + mp.titleZh + ")" : ""),
+        titleEn: "[Cartography] " + (mp.titleEn || mp.titleVi),
+        zh: mp.titleZh || "", sub: (mp.dynastyOrEra || "") + " · " + (mp.yearRange || ""),
+        rawTitle: norm(mp.titleVi + " " + (mp.titleEn || "") + " " + (mp.titleZh || "")),
+        body: norm(mp.category || "")
+      });
+    });
+    var gt13 = window.CCE_V13_GRAPH_TRACKS || {};
+    (gt13.searchManifest || []).forEach(function (sm) {
+      var targetPage = (sm.pillar === "customs" || sm.pillar === "cuisine" ? "traditional" : (sm.pillar === "arts" ? "paintings" : (sm.pillar || "explore")));
+      pushUnique({
+        type: targetPage, id: sm.id,
+        title: sm.titleVi || sm.titleEn || sm.id,
+        titleEn: sm.titleEn || sm.titleVi || sm.id,
+        zh: sm.zh || "", sub: sm.subTab || sm.pillar || "",
+        rawTitle: norm((sm.titleVi || "") + " " + (sm.titleEn || "") + " " + (sm.zh || "") + " " + (sm.keywords || "")),
+        body: norm(sm.keywords || "")
+      });
+    });
+
     _items = out;
     _dirty = false;
     return out;

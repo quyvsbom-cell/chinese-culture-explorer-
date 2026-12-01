@@ -1483,10 +1483,130 @@
         { author: "UNESCO Intangible Cultural Heritage", date: "2003 / 2008", title: "Guqin and Its Music (古琴艺术)", url: "https://ich.unesco.org/en/RL/guqin-and-its-music-00061", sourceType: "Di sản Kiệt tác Nhân loại UNESCO", verificationNote: "Bao gồm tư liệu về Giản Tự Phổ và hệ thống trường phái Thục, Ngô, Quảng Lăng." },
         { author: "Van Gulik, R. H.", date: "1940 (Rev. 1969)", title: "The Lore of the Chinese Lute: An Essay in the Ideology of the Ch'in", url: "https://scholar.google.com/", sourceType: "Chuyên khảo Hán học Cổ nhạc Kinh điển", verificationNote: "Công trình quốc tế uy tín nhất về tư tưởng học Cổ cầm." }
       ]
+    },
+{
+      id: "imperial-granaries-ever-normal-famine-relief-system",
+      number: 65,
+      category: "history",
+      categoryLabel: "Thể chế Kinh tế Cổ đại & Cứu tế Xã hội",
+      sourceCompendiumCode: "CCE-EXP-HIS-65",
+      titleVi: "Hệ thống Thường Bình Thương (常平仓) & Chính sách Cứu tế Đời Hán–Tống–Thanh",
+      titleZh: "常平仓、义仓与古代东亚赈灾制度",
+      titleZhTrad: "常平倉、義倉與古代東亞賑災制度",
+      titleEn: "The Ever-Normal Granary System (Changpingcang): Price Stabilization & Famine Relief in East Asia",
+      readMinutes: 14,
+      epistemicTag: "Thể chế Dân sinh • Đối chiếu Việt – Trung",
+      heroImage: {
+        src: "assets/images/museum/yongle-dadian.jpg",
+        caption: "Mạng lưới kho thóc điều tiết giá lương thực và tiếp vận Đại Vận Hà trong lịch sử tài chính Đông Á.",
+        credit: "CCE Economic History Archive"
+      },
+      abstract:
+        "Khảo cứu cơ chế điều tiết giá thóc gạo **Thường Bình Thương** (常平仓) do Cảnh Thọ Xương đề xuất năm 54 TCN đời Hán Tuyên Đế, kết hợp Nghĩa Thương (Đời Tùy–Đường), Xã Thương của Chu Hy (Đời Tống) và hệ thống Kho Tào Vận (Đời Minh–Thanh), đối sánh trực tiếp với chế độ Thường Bình Thương và Nghĩa Thương thời Lý – Trần – Nguyễn ở Đại Việt.",
+      introduction:
+        "Trong nền nông nghiệp gió mùa phụ thuộc cao vào trị thủy và mùa vụ, mất mùa cục bộ luôn tạo ra vòng xoáy đầu cơ tích trữ và biến động xã hội. Để ổn định giá ngũ cốc quanh năm, triều đình Đông Á phát triển mạng lưới dự trữ công gồm ba tầng liên hoàn: Thường Bình Thương (kho nhà nước mua vào khi được giá rẻ, bán ra hạ giá khi mất mùa), Nghĩa Thương (kho quyên góp cấp châu huyện) và Xã Thương (kho tự quản cấp hương thôn).",
+      historicalContext:
+        "Tiền thân lý luận của Thường Bình Thương xuất hiện từ học thuyết Bình chuẩn thời Chiến Quốc do Lý Khôi nước Ngụy và Phạm Lãi nước Việt đề xướng. Năm Ngũ Phượng thứ tư (54 TCN) đời Hán Tuyên Đế, Đại tư nông trung thừa Cảnh Thọ Xương kiến nghị lập hệ thống kho vùng biên, mua thóc giá cao giúp nông dân lúc được mùa và xuất kho giá thấp khi giáp hạt. Sang đời Tùy Khai Hoàng (585) và Đường Thái Tông, Trưởng Tôn Bình bổ sung Nghĩa Thương; đời Nam Tống, Chu Hy cùng Lưu Như Ngu hoàn thiện mô hình Xã Thương dân sự tại Sùng An (Phúc Kiến); đến thời Càn Long nhà Thanh (giữa thế kỷ XVIII), tổng lượng dự trữ thực thu toàn đế chế vượt mốc 40 triệu thạch (shi).",
+      theoreticalFramework:
+        "Hệ thống vận hành dựa trên nguyên tắc bình ổn nghịch chu kỳ (counter-cyclical buffer stock): biên độ giá trần–sàn định hướng lưu thông thị trường thay vì cấm đoán hành chính cực đoan. Cơ chế thay cũ đổi mới theo tỷ lệ 3/10 mỗi năm (Tồn thất xuất tam — 存七粜三) giữ hạt giống và lương thực khỏi mối mọt ẩm mốc vùng gió mùa.",
+      mainContent: [
+        {
+          heading: "1. Từ Bình chuẩn Lý Khôi đến Thường Bình Thương của Cảnh Thọ Xương (54 TCN)",
+          headingEn: "1. From Li Kui's Price Equalization to Geng Shouchang's Ever-Normal Granaries (54 BCE)",
+          body: "Hán thư – Thực hóa chí ghi nhận phép Bình Địch của Lý Khôi phân loại năm mức mùa màng (đại thục mua ba phần tư, trung thục mua nửa, hạ thục mua một phần tư) để nông dân không bị ép giá còn thị dân không đói kém. Năm 54 TCN, Cảnh Thọ Xương biến lý thuyết này thành thiết chế kho tàng biên giới thường trực, giúp triều Hán giảm chi phí vận tải đường xa và thu lợi ổn định biên cương."
+        },
+        {
+          heading: "2. Phân tầng Nghĩa Thương thời Tùy–Đường và Xã Thương Chu Hy thời Tống",
+          headingEn: "2. Sui-Tang Charity Granaries and Zhu Xi's Community Granaries in the Song Dynasty",
+          body: "Năm 585, Tùy Văn Đế phê chuẩn đề xuất của Trưởng Tôn Bình lập Nghĩa Thương thu ngũ cốc theo hộ đẳng. Tuy nhiên do quan lại dễ biển thủ, sang thời Nam Tống năm 1168, Chu Hy thí điểm Xã Thương tại Ngũ Phu (Phúc Kiến): vay 600 thạch thóc quan làm vốn mồi, cho nông dân vay mùa giáp hạt lấy lãi nhẹ 20% để hoàn vốn sau thu hoạch, xóa bỏ tình trạng cho vay nặng lãi nông thôn."
+        },
+        {
+          heading: "3. Đỉnh cao Điều phối Xuyên Vùng qua Đại Vận Hà thời Càn Long",
+          headingEn: "3. Peak Inter-Regional Logistics via the Grand Canal under Qianlong",
+          body: "Thời Thanh thế kỷ XVIII, hơn 1.500 huyện thiết lập Thường Bình Thương song song Kho Tào Vận Thông Châu–Kinh Sư. Khi tỉnh Trực Lệ hay Sơn Đông hạn hán năm 1743–1744, triều đình kích hoạt liên vận điều hàng triệu thạch gạo từ vùng Tương–Hồ và Giang Nam qua hệ thống âu thuyền Đại Vận Hà, kiểm soát chặt tỷ lệ xuất kho và phát cháo cứu đói phân cấp theo nhân khẩu."
+        },
+        {
+          heading: "4. Cơ chế Thanh tra Kiểm toán 'Thái Trần Nhập Tân' và Rủi ro Tham nhũng",
+          headingEn: "4. Stock Rotation Audits ('Drain Old, Intake New') and Bureaucratic Risk",
+          body: "Quy chế quy định mỗi kho giữ 70% dự trữ cố định và xoay vòng 30% ra thị trường vào mùa xuân–hạ trước kỳ thu hoạch mới. Dù vậy, từ cuối đời Gia Khánh về sau, nhiều địa phương thu tiền mặt thay thóc (折色 - chiết sắc) hoặc khai khống sổ sách, khiến năng lực ứng phó thiên tai thế kỷ XIX suy giảm rõ rệt."
+        },
+        {
+          heading: "5. Chế độ Thường Bình Thương và Nghĩa Thương trong Lịch sử Đại Việt",
+          headingEn: "5. Ever-Normal and Charity Granaries in Dai Viet Administration",
+          body: "Đại Việt sớm tiếp thu và bản địa hóa thiết chế này: thời Trần Thái Tông và Lê Thánh Tông đặt hệ thống Tích Trữ Thương ở các lộ; đến thời Minh Mạng và Tự Đức triều Nguyễn, Đại Nam Thực Lục ghi chép tường tận việc thiết lập Thường Bình Thương và Nghĩa Thương tại các tỉnh Bắc Kỳ và Trung Kỳ, kết hợp quỹ điền địa công xã chống mất mùa lũ lụt đồng bằng sông Hồng."
+        }
+      ],
+      primarySources: [
+        {
+          layerLabel: "Chính sử Tây Hán · Hán Thư – Thực Hóa Chí",
+          hanzi: "令边郡皆筑仓，以谷贱时增其贾而籴，以利农，谷贵时减贾而粜，名曰常平仓。",
+          pinyin: "Lìng biānjùn jiē zhù cāng, yǐ gǔ jiàn shí zēng qí jià ér dí, yǐ lì nóng; gǔ guì shí jiǎn jià ér tiào, míng yuē Chángpíngcāng.",
+          hanViet: "Lệnh biên quận giai trúc thương, dĩ cốc tiện thời tăng kỳ giá nhi địch, dĩ lợi nông; cốc quý thời giảm giá nhi thiếu, danh viết Thường Bình Thương.",
+          translationVi: "Lệnh cho các quận biên cương đều dựng kho; lúc thóc rẻ thì tăng giá mua vào để lợi cho nhà nông, lúc thóc đắt thì hạ giá bán ra, gọi tên là Thường Bình Thương.",
+          translationEn: "Order all border commanderies to build granaries: when grain is cheap, raise the purchase price to buy and benefit farmers; when grain is dear, lower the price and sell — this is named the Ever-Normal Granary."
+        },
+        {
+          layerLabel: "Tống Sử · Thực Hóa Chí – Xã Thương Pháp",
+          hanzi: "请于府得常平米六百石，赈贷夏受粟于仓，冬则加息二分以偿。",
+          pinyin: "Qǐng yú fǔ dé Chángpíng mǐ liùbǎi shí, zhèndài xià shòu sù yú cāng, dōng zé jiā xī èr fēn yǐ cháng.",
+          hanViet: "Thỉnh ư phủ đắc Thường Bình mễ lục bách thạch, chẩn thải hạ thụ túc ư thương, đông tắc gia tức nhị phân dĩ thường.",
+          translationVi: "Xin cấp tại phủ 600 thạch gạo Thường Bình làm vốn cứu tế; mùa hạ phát vay thóc tại kho, mùa đông hoàn trả cộng thêm hai phần mười lãi nhẹ.",
+          translationEn: "Requested 600 shi of Ever-Normal rice from the prefecture as relief seed capital: issuing grain from the granary in summer, repaid in winter with twenty percent moderate interest."
+        }
+      ],
+      terminologyAndLiushu: [
+        { hanzi: "常平仓", traditional: "常平倉", pinyin: "Chángpíngcāng", hanViet: "Thường Bình Thương", liushuCategory: "Hội ý", meaningVi: "Kho nhà nước giữ giá lương thực ổn định quanh năm", meaningEn: "State Ever-Normal Granary for grain price stabilization" },
+        { hanzi: "义仓", traditional: "義倉", pinyin: "Yìcāng", hanViet: "Nghĩa Thương", liushuCategory: "Hội ý", meaningVi: "Kho thóc cứu tế quyên góp tại châu huyện", meaningEn: "District charity granary funded by local surcharges" },
+        { hanzi: "社仓", traditional: "社倉", pinyin: "Shècāng", hanViet: "Xã Thương", liushuCategory: "Hội ý", meaningVi: "Kho tín dụng lương thực tự quản cấp hương xã", meaningEn: "Village community relief granary pioneered by Zhu Xi" },
+        { hanzi: "籴粜", traditional: "糴糶", pinyin: "dí tiào", hanViet: "Địch thiếu", liushuCategory: "Hội ý", meaningVi: "Mua thóc vào kho (Địch) và bán thóc cứu giá ra thị trường (Thiếu)", meaningEn: "State procurement (di) and release (tiao) of grain" }
+      ],
+      sinoVietnameseComparison: {
+        summary: "Triều Lê và triều Nguyễn tiếp thu phép Thường Bình Thương nhưng kết hợp chặt với chế độ Công điền làng xã để giữ nguồn thóc lưu thông tại chỗ.",
+        points: [
+          "Đại Việt thực thi phép Tích Trữ Thương từ thời Trần–Lê sơ để phòng hạn hán và vỡ đê châu thổ sông Hồng.",
+          "Dưới triều Minh Mạng, Bộ Hộ định rõ lệ xuất nhập Nghĩa Thương tại các phủ huyện Bắc Thành và Gia Định Thành.",
+          "Khác với mô hình Đại Vận Hà quy mô lục địa của nhà Thanh, Việt Nam vận dụng đường thủy ven biển (Tào vận Bắc–Nam) để chuyển gạo giữa Nam Kỳ và Kinh đô Huế."
+        ]
+      },
+      fieldGuide2026: {
+        locationOrPlatformVi: "Di tích Kho Tào Vận Thông Châu (Bắc Kinh), Bảo tàng Đại Vận Hà Dương Châu & Bảo tàng Lịch sử Quốc gia (Hà Nội).",
+        locationOrPlatformEn: "Tongzhou Grand Canal Granary Site (Beijing), Yangzhou Grand Canal Museum & National Museum of Vietnamese History (Hanoi).",
+        practicalTipsVi: "Khi tham quan Bảo tàng Đại Vận Hà tại Dương Châu, nên chú ý khu trưng bày thước đo mực nước và mô hình thuyền tào vận triều Thanh.",
+        practicalTipsEn: "At the Yangzhou Grand Canal Museum, inspect the water-gauge steles and Qing grain-barge scale models in the logistics hall."
+      },
+      conclusion: "Hệ thống Thường Bình Thương, Nghĩa Thương và Xã Thương cho thấy năng lực kết hợp công cụ điều tiết giá thị trường với mạng lưới kho tàng liên vùng trong hành chính Đông Á, đồng thời là tư liệu đối sánh trực tiếp cho chính sách dự trữ quốc gia thời Nguyễn ở Việt Nam.",
+      conclusionEn: "The Ever-Normal, Charity, and Community granary triad illustrates how East Asian administrations combined counter-cyclical market buffers with regional grain logistics, providing direct comparative context for Nguyen dynasty reserve policies in Vietnam.",
+      references: [
+        "Ban Cố, Hán Thư – Thực Hóa Chí (《汉书·食货志》).",
+        "Pierre-Étienne Will & R. Bin Wong, Nourish the People: The State Civilian Granary System in China, 1650–1850 (University of Michigan).",
+        "Quốc sử quán Triều Nguyễn, Đại Nam Thực Lục Chính Biên."
+      ]
     }
-  ];
+    ];
+
+  const CONCLUSIONS_49_64 = {
+    "merchant-ethics-xin-yi-li": "Chuẩn mực Tín – Nghĩa – Lễ – Trí kết nối luân lý Nho gia với kỷ luật hợp đồng thương mại dài hạn từ thời Tư Mã Thiên đến các thương hội Minh – Thanh. Việc đối chiếu chữ Tín truyền thống với quản trị doanh nghiệp hiện đại giúp thương nhân Việt – Trung thiết lập lòng tin thể chế thay vì phụ thuộc vào cam kết miệng.",
+    "ten-merchant-guilds-huizhou-shanxi": "Mạng lưới thập đại thương bang từ Huy Thương buôn muối – trà đến Tấn Thương phát minh phiếu hiệu cho thấy cấu trúc vốn gia tộc và kỷ luật bang hội đã vận hành tài chính liên vùng trước khi ngân hàng hiện đại ra đời. Nghiên cứu lịch sử thương bang giúp doanh nghiệp nhận diện rõ văn hóa vùng miền và cơ chế tín dụng cổ phần trong kinh doanh Hoa ngữ ngày nay.",
+    "maritime-merchants-fujian-guangdong": "Hệ thống cảng thị Tuyền Châu, Chương Châu, Quảng Châu và mạng lưới Hoa kiều Hạ Nam Dương tạo nên hành lang hàng hải gắn kết Hoa Nam với Hội An, Phố Hiến và Cù Lao Phố suốt nhiều thế kỷ. Quá trình này để lại di sản cộng đồng song ngữ, hội quán và cấu trúc liên kết thương mại xuyên biển Đông kéo dài đến thời kỳ kinh tế số.",
+    "artisan-kilns-to-industrial-clusters": "Sự chuyển dịch từ các lò gốm quan xưởng Cảnh Đức Trấn và xưởng dệt Giang Nam sang cụm công nghiệp chuyên biệt hóa tại Chiết Giang, Quảng Đông chứng minh lợi thế quy mô gắn với phân công theo công đoạn. Phân tích lộ trình nâng cấp này giúp doanh nghiệp Việt Nam xác định khâu bổ trợ chuỗi giá trị thay vì cạnh tranh thuần túy về giá nhân công.",
+    "han-viet-phonology-middle-chinese": "Hệ thống âm Hán – Việt bảo lưu nguyên vẹn nhiều phụ âm cuối nhập thanh và phân biệt thanh mẫu của âm đọc Đường – Tống, tạo nên chiếc cầu nhận diện từ vựng khổng lồ cho người Việt học Hán ngữ. Nắm vững quy luật biến âm đi đôi với cảnh giác nhóm từ đồng tự dị nghĩa giúp loại trừ sai sót nghiêm trọng trong dịch thuật và đàm phán.",
+    "envoy-poetry-bac-hanh-tap-luc": "Kho tàng Bắc hành tạp lục và Bắc sứ thi tập là nguồn sử liệu ngoại giao đặc biệt, nơi các sứ thần Đại Việt vừa ứng đối bằng thi luật Hán học tinh thâm vừa giữ vững chủ quyền văn hóa quốc gia. Đọc lại thơ đi sứ dưới lăng kính liên văn bản cho phép hậu thế hiểu rõ bản lĩnh trí thức Việt trên dặm đường vạn lý.",
+    "comparative-timber-architecture-dougong": "So sánh hệ đấu củng nhiều tầng Trung Hoa với kết cấu chồng rường, kèo bảy chịu bão nhiệt đới tại đình chùa Việt Nam làm sáng tỏ cách hai nền văn minh cùng giải bài toán kết cấu mộng gỗ không đinh sắt. Tư duy thích ứng khí hậu và chọn gỗ tứ thiết của thợ mộc cổ truyền vẫn còn nguyên giá trị cho kiến trúc sinh thái hiện đại.",
+    "imperial-academies-temple-of-literature": "Từ Quốc Tử Giám Bắc Kinh, Bạch Lộc Động Thư Viện đến Văn Miếu – Quốc Tử Giám Thăng Long, mô hình thư viện và khoa cử đã kiến tạo tầng lớp sĩ phu lấy đạo học làm gốc trị quốc. Nhìn thẳng vào cả thành tựu đào tạo nhân tài lẫn hạn chế xơ cứng của văn bát cổ giúp đánh giá khách quan di sản giáo dục Đông Á.",
+    "solar-terms-huangdi-neijing": "Hai mươi bốn tiết khí phối hợp cùng nguyên lý âm dương và tạng tượng trong Hoàng Đế Nội Kinh hình thành hệ thống tri thức quan sát nhịp sinh học theo mùa nông nghiệp. Tiếp cận di sản này dưới góc độ lịch sử văn hóa ẩm thực và phòng bệnh giúp tách bạch kinh nghiệm dưỡng sinh hợp lý khỏi những gán ghép thiếu cơ sở khoa học.",
+    "ganzhi-calendar-bazi-system": "Hệ thống Can Chi và lịch pháp âm dương hợp lịch vốn được các sử quan cổ đại sáng tạo để đo chu kỳ thiên văn, xác định tiết cày cấy và biên niên lịch sử chính thống. Đặt Bát Tự vào đúng khung nghiên cứu văn hóa học thay cho tâm lý bói toán đổi mệnh là điều kiện tiên quyết để đọc hiểu tư liệu lịch đại chuẩn xác.",
+    "ziwei-doushu-star-architecture": "Tử Vi Đẩu Số tổ chức hệ thống sao tưởng tượng mô phỏng triều đình và phẩm trật quan lại thời Tống – Minh nhằm mã hóa mô hình tính cách và biến cố nhân sinh trong dân gian. Đối chiếu hai lưu phái Tam Hợp Nam phái và Phi Tinh Tứ Hóa Bắc phái giúp người nghiên cứu hiểu rõ lịch sử hình thành thư tịch cổ chứ không lệ thuộc vào suy đoán định mệnh.",
+    "yijing-hexagrams-strategy-timing": "Hai phạm trù Thời và Vị trong Kinh Dịch cung cấp khung tư duy quan sát biến dịch, nhận biết điểm cực thịnh – cực suy để hành xử đúng lúc và đúng vị trí trong quản trị lẫn chiến lược. Khi được giải đọc như triết học hành động tách khỏi mê tín bói quẻ, sáu mươi bốn quẻ Dịch trở thành tài liệu rèn luyện khả năng phán đoán bối cảnh.",
+    "suzhou-classical-gardens-aesthetics": "Viên lâm Tô Châu thu nhỏ núi non, dòng nước, hiên đọc sách và khung cửa mượn cảnh vào không gian sống thị dân Giang Nam theo nguyên tắc tạo cảnh tự nhiên nhưng gia công tinh vi. Nghệ thuật sắp đặt tĩnh tại của khu vườn cổ điển gợi mở nhiều giải pháp thiết kế cảnh quan đô thị cân bằng tâm lý cho kiến trúc đương đại.",
+    "four-treasures-of-the-scholar-study": "Văn phòng tứ bảo gồm bút Hồ Châu, mực Huy Châu, giấy Tuyên và nghiên Đoan Khê quy tụ kỹ nghệ thủ công tinh xảo suốt hơn một nghìn năm để phục vụ thư pháp và hội họa thủy mặc. Am hiểu tính chất vật lý của lông bút, độ loang giấy xuyến và độ mịn đá nghiên là nền tảng thực hành trước khi bàn đến thần thái tác phẩm.",
+    "lu-yu-tea-classic-evolution": "Từ Trà Kinh của Lục Vũ thời Đường, kỹ thuật điểm trà thời Tống đến sắc lệnh chuyển sang trà lá rời thời Minh năm 1391 và ấm tử sa Nghi Hưng, lịch sử trà Trung Hoa gắn chặt với tiến trình thủ công gốm và lễ nghi giao tiếp. Đối chiếu với truyền thống trà cổ thụ và trà sen Việt Nam làm nổi bật nét riêng biệt về hương vị và phong thái thưởng trà vùng nhiệt đới.",
+    "guqin-zither-silent-sound-aesthetics": "Cổ cầm bảy dây với ký âm Giản Tự Phổ và mỹ học thanh âm thưa thoáng coi trọng khoảng lặng giữa các nốt nhạc hơn sự phô diễn kỹ thuật dồn dập. Hình tượng tri âm giữa Bá Nha và Tử Kỳ đúc kết lý tưởng giao cảm tinh thần của văn nhân Đông Á qua ba nghìn năm lịch sử âm nhạc."
+  };
 
   EXPANSION_ARTICLES_16.forEach((art) => {
+    if (!art.conclusion && CONCLUSIONS_49_64[art.id]) {
+      art.conclusion = CONCLUSIONS_49_64[art.id];
+    }
     if (!EXISTING_IDS.has(art.id)) {
       window.CCE_ARTICLES.push(art);
       EXISTING_IDS.add(art.id);
@@ -1494,6 +1614,8 @@
       const sIdx = window.CCE_ARTICLES.findIndex((x) => x && x.id === art.id);
       if (sIdx >= 0 && (window.CCE_ARTICLES[sIdx]._v23Stub || window.CCE_ARTICLES[sIdx]._v104Stub)) {
         window.CCE_ARTICLES[sIdx] = art;
+      } else if (sIdx >= 0 && window.CCE_ARTICLES[sIdx] && !window.CCE_ARTICLES[sIdx].conclusion && CONCLUSIONS_49_64[art.id]) {
+        window.CCE_ARTICLES[sIdx].conclusion = CONCLUSIONS_49_64[art.id];
       }
     }
   });

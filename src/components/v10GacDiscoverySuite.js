@@ -363,10 +363,10 @@
    * SCENE 1: Scroll-Scrubbed Bilateral Silk-Brocade Parting Curtain ("Up Mo")
    * ========================================================================== */
   function renderBrocadeCurtainHero(enM) {
-    var totalEssays = Math.max(330, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) ||
-      (window.CCE_ARTICLES ? window.CCE_ARTICLES.length : 330));
-    var totalArtifacts = Math.max(199, (window.CCE_MUSEUM && window.CCE_MUSEUM.artifacts && window.CCE_MUSEUM.artifacts.length) || 199);
-    var totalPaintings = Math.max(72, (window.CCE_PAINTINGS && window.CCE_PAINTINGS.masterpieces && window.CCE_PAINTINGS.masterpieces.length) || 72);
+    var totalEssays = Math.max(480, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) ||
+      (window.CCE_ARTICLES ? window.CCE_ARTICLES.length : 480));
+    var totalArtifacts = Math.max(319, (window.CCE_MUSEUM && window.CCE_MUSEUM.artifacts && window.CCE_MUSEUM.artifacts.length) || 319);
+    var totalPaintings = Math.max(160, (window.CCE_PAINTINGS && window.CCE_PAINTINGS.masterpieces && window.CCE_PAINTINGS.masterpieces.length) || 160);
 
     var reduceMotion = false;
     try {
@@ -689,29 +689,29 @@
    * SCENE 5: Edge-to-Edge 01..08 Accordion ABOVE Monumental Display Lockup
    * ========================================================================== */
   function renderTopPicksAccordion(enM) {
-    var totalEssays = Math.max(330, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) ||
-      (window.CCE_ARTICLES ? window.CCE_ARTICLES.length : 330));
-    var totalQuiz = Math.max(1000, Array.isArray(window.CCE_MASTER_QUIZ_830) && window.CCE_MASTER_QUIZ_830.length >= 1000 ? window.CCE_MASTER_QUIZ_830.length : 1000);
+    var totalEssays = Math.max(480, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) ||
+      (window.CCE_ARTICLES ? window.CCE_ARTICLES.length : 480));
+    var totalQuiz = Math.max(2000, Array.isArray(window.CCE_MASTER_QUIZ_830) && window.CCE_MASTER_QUIZ_830.length >= 2000 ? window.CCE_MASTER_QUIZ_830.length : 2000);
     var panels = [
       {
         num: "01.", kickerVi: "Quốc họa Trường quyển", kickerEn: "Handscrolls",
-        titleVi: "Hán Cung Xuân Hiểu & 72 Quốc Họa", titleEn: "Han Palace & 72 Master Paintings",
+        titleVi: "Hán Cung Xuân Hiểu & 160 Quốc Họa", titleEn: "Han Palace & 160 Master Paintings",
         descVi: "Trải cuộn Phải sang Trái kiệt tác lụa Tống–Minh kèm lớp soi ấn giám và đề bạt.",
         descEn: "Unroll high-resolution silk handscrolls with seal and colophon overlays.",
         img: "assets/images/paintings/39_hangong_chunxiao.jpg", page: "paintings", sub: "handscroll"
       },
       {
-        num: "02.", kickerVi: "Bảo tàng Quốc bảo", kickerEn: "199 Artifacts",
-        titleVi: "199 Bảo Vật Khảo Cổ & Kính Lúp 3.2x", titleEn: "199 Archaeological Treasures",
-        descVi: "Soi cận cảnh hiện vật đồng thanh, gốm Nhữ Diêu, ngọc Lương Chử cùng 30 hồ sơ giám tuyển 3.2x.",
-        descEn: "Inspect ancient bronzes, Ru celadon, and jade carvings with 30 curated 3.2x dossiers.",
+        num: "02.", kickerVi: "Bảo tàng Quốc bảo", kickerEn: "319 Artifacts",
+        titleVi: "319 Bảo Vật Khảo Cổ & Kính Lúp 3.2x", titleEn: "319 Archaeological Treasures",
+        descVi: "Soi cận cảnh hiện vật đồng thanh, gốm Nhữ Diêu, ngọc Lương Chử cùng hồ sơ giám tuyển chuyên sâu.",
+        descEn: "Inspect ancient bronzes, Ru celadon, and jade carvings with curated 3.2x dossiers.",
         img: "assets/images/museum/zeng-hou-yi-bells.jpg", page: "museum", sub: "catalog"
       },
       {
         num: "03.", kickerVi: "Phòng Mô hình 3D", kickerEn: "3D WebGL Lab",
-        titleVi: "110 Mô Hình Kiến Trúc & Giải Phẫu 3D", titleEn: "110 Interactive 3D Heritage Models",
-        descVi: "Xoay 360 độ mộng Đấu Củng, Thiên Đàn, 72 cảnh PBR và 10 mô hình tách lớp cơ khí.",
-        descEn: "Orbit Dougong brackets, 72 PBR scenes, and 10 exploded-view engineering cutaways.",
+        titleVi: "212 Mô Hình Kiến Trúc & Giải Phẫu 3D", titleEn: "212 Interactive 3D Heritage Models",
+        descVi: "Xoay 360 độ mộng Đấu Củng, Thiên Đàn, 72 cảnh PBR, 10 giải phẫu tách lớp và 102 bản vẽ tham số.",
+        descEn: "Orbit Dougong brackets, 72 PBR scenes, 10 exploded cutaways, and 102 parametric blueprints.",
         img: "assets/images/museum/taihe-dian.jpg", page: "museum", sub: "studio3d"
       },
       {
@@ -914,14 +914,14 @@
    * SCENE 6: Carved Imperial Palace Archway + 6 Clickable Wing Emblems
    * ========================================================================== */
   function renderPalaceArchCta(enM) {
-    var totalEssays = Math.max(330, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) || 330);
+    var totalEssays = Math.max(480, (window.CCE_V104_MANIFEST && window.CCE_V104_MANIFEST.totalMonographs) || 480);
     var wings = [
       { count: String(totalEssays), zh: "专论", labelVi: "Chuyên Luận", labelEn: "Monographs", action: "nav", page: "explore", id: "" },
-      { count: "199", zh: "国宝", labelVi: "Quốc Bảo", labelEn: "National Relics", action: "nav", page: "museum", id: "" },
-      { count: "72", zh: "国画", labelVi: "Quốc Họa", labelEn: "Paintings", action: "nav", page: "paintings", id: "" },
-      { count: "110", zh: "三维", labelVi: "Mô Hình 3D", labelEn: "3D Scenes", action: "open-3d-studio", page: "", id: "relics" },
+      { count: "319", zh: "国宝", labelVi: "Quốc Bảo", labelEn: "National Relics", action: "nav", page: "museum", id: "" },
+      { count: "160", zh: "国画", labelVi: "Quốc Họa", labelEn: "Paintings", action: "nav", page: "paintings", id: "" },
+      { count: "212", zh: "三维", labelVi: "Mô Hình 3D", labelEn: "3D Scenes", action: "open-3d-studio", page: "", id: "relics" },
       { count: "120", zh: "老字号", labelVi: "Lão Tự Hào", labelEn: "Honored Brands", goPage: "business", goSub: "laozihao" },
-      { count: "1000", zh: "研习", labelVi: "Trắc Nghiệm", labelEn: "Quiz Arena", action: "nav", page: "learning", id: "" }
+      { count: "2000", zh: "研习", labelVi: "Trắc Nghiệm", labelEn: "Quiz Arena", action: "nav", page: "learning", id: "" }
     ];
 
     return (
@@ -952,7 +952,7 @@
       '        </div>' +
       '        <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-top:1.1rem;">' +
       '          <button type="button" class="btn btn-primary btn-sm" data-action="nav" data-page="explore">' + (enM ? ("All " + totalEssays + " Monographs →") : ("Mở " + totalEssays + " Chuyên Luận →")) + '</button>' +
-      '          <button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-page="learning">' + (enM ? "1,000 MCQs & 12 Pathways →" : "Đấu Trường 1.000 Câu Hỏi →") + '</button>' +
+      '          <button type="button" class="btn btn-secondary btn-sm" data-action="nav" data-page="learning">' + (enM ? "2,000 MCQs & 24 Tracks →" : "Đấu Trường 2.000 Câu Hỏi →") + '</button>' +
       '          <button type="button" class="btn btn-secondary btn-sm" data-v10-feedback-open="1" data-v10-feedback-cat="ui_ux">' + (enM ? "Send Feedback" : "Đóng góp ý kiến") + '</button>' +
       '        </div>' +
       '      </div>' +

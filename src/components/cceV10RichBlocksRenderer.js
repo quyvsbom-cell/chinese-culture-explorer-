@@ -137,6 +137,25 @@
       );
     }
 
+    if (art.fieldGuide2026 && typeof art.fieldGuide2026 === "object") {
+      var fg26 = art.fieldGuide2026;
+      var locTxt = enM
+        ? (fg26.locationOrPlatformEn || fg26.en || fg26.locationOrPlatformVi || fg26.vi || "")
+        : (fg26.locationOrPlatformVi || fg26.vi || fg26.locationOrPlatformEn || fg26.en || "");
+      var tipsTxt = enM
+        ? (fg26.practicalTipsEn || fg26.practicalTipsVi || "")
+        : (fg26.practicalTipsVi || fg26.practicalTipsEn || "");
+      if (locTxt || tipsTxt) {
+        parts.push(
+          '<section class="cce-v10-block" style="' + boxStyle + 'border-left:3px solid var(--jade-green);">' +
+          '<h3 style="' + h3Style + 'color:var(--jade-green);">' + (enM ? "2026 Field Sites & Practical Guide" : "Địa Điểm & Cẩm Nang Thực Địa 2026") + "</h3>" +
+          (locTxt ? '<p style="margin:0 0 0.45rem;line-height:1.6;"><strong>' + (enM ? "Key Sites / Platforms:" : "Địa chỉ / Nền tảng trọng điểm:") + "</strong> " + esc(locTxt) + "</p>" : "") +
+          (tipsTxt ? '<p style="margin:0;line-height:1.6;color:var(--text-secondary);"><strong>' + (enM ? "Practical Guidance:" : "Kinh nghiệm thực chiến:") + "</strong> " + esc(tipsTxt) + "</p>" : "") +
+          "</section>"
+        );
+      }
+    }
+
     if (Array.isArray(art.deepReviewQuestions) && art.deepReviewQuestions.length) {
       var qCards = art.deepReviewQuestions.map(function (q, idx) {
         return (

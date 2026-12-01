@@ -1228,12 +1228,19 @@ def main() -> int:
     print(f"[Gate 27] Netlify Blobs Endpoints & 7-Beat Heritage Suite: {'PASS' if not g27_issues else f'FAIL ({len(g27_issues)})'}")
     failures.extend(g27_issues[:20])
 
+    # Gate 28: Vibe-Code QA Engineer 5-Layer Integrity Audit
+    vibe_res = subprocess.run([sys.executable, "scripts/vibe_qa_5layer_audit.py"], capture_output=True, text=True)
+    vibe_ok = vibe_res.returncode == 0
+    print(f"[Gate 28] Vibe-Code QA 5-Layer Integrity Audit: {'PASS' if vibe_ok else 'FAIL'}")
+    if not vibe_ok:
+        failures.append(vibe_res.stdout or vibe_res.stderr or "vibe_qa_5layer_audit.py failed")
+
     if failures:
         print("\nGATE FAILURES:")
         for f in failures:
             print(" -", f)
         return 1
-    print("\nALL 27 INTEGRITY GATES PASSED CLEANLY.")
+    print("\nALL 28 INTEGRITY GATES PASSED CLEANLY.")
     return 0
 
 

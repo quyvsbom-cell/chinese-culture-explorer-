@@ -28,15 +28,15 @@
     if (!modeByArt[artId]) {
       try {
         var params = new URLSearchParams(window.location.search || "");
-        modeByArt[artId] = params.get("view") === "full" ? "full" : "paged";
+        modeByArt[artId] = params.get("view") === "paged" ? "paged" : "full";
         var ch = parseInt(params.get("chap"), 10);
         if (Number.isFinite(ch) && ch >= 1) chapByArt[artId] = ch - 1;
       } catch (e) {
-        modeByArt[artId] = "paged";
+        modeByArt[artId] = "full";
       }
     }
     return {
-      viewMode: modeByArt[artId] || "paged",
+      viewMode: modeByArt[artId] || "full",
       chapterIdx: Number(chapByArt[artId] || 0)
     };
   }

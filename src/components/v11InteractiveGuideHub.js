@@ -70,8 +70,8 @@
       badgeEn: "SCHOLARLY ARCHIVE",
       titleVi: "Nghiên cứu Văn hiến, Triết học & Cổ văn",
       titleEn: "Historical Texts, Philosophy & Classical Arts",
-      subVi: "330 chuyên luận · Đấu Củng 3D · 72 Quốc họa · Kho Hán–Nôm",
-      subEn: "330 Monographs · 3D Dougong · 72 Master Paintings · Han-Nom",
+      subVi: "480 chuyên luận · Đấu Củng 3D · 160 Quốc họa · Kho Hán–Nôm",
+      subEn: "480 Monographs · 3D Dougong · 160 Master Paintings · Han-Nom",
       steps: [
         {
           code: "01",
@@ -107,8 +107,8 @@
           code: "03",
           badgeVi: "TRIỂN LÃM & CỔ VẬT SỐ",
           badgeEn: "NATIONAL TREASURES",
-          titleVi: "Phóng đại 72 Quốc họa & 199 Quốc bảo 3D",
-          titleEn: "Magnify 72 Scrolls & Inspect 199 Artifacts",
+          titleVi: "Phóng đại 160 Quốc họa & 319 Quốc bảo 3D",
+          titleEn: "Magnify 160 Scrolls & Inspect 319 Artifacts",
           descVi: "Phóng to 3.2x nét cọ Thanh Minh Thượng Hà Đồ, Thiên Lý Giang Sơn Đồ cùng mô hình 3D Hậu Mẫu Mậu Đỉnh, Ngọc Tông Lương Chử và Chuông Biên chung 65 quả.",
           descEn: "Zoom 3.2x into mineral-pigment silk scrolls and rotate PBR 3D reconstructions of Shang cauldrons, Liangzhu jade cong, and chime bells.",
           zh: "清明上河图 · 后母戊鼎",
@@ -383,9 +383,9 @@
     } else {
       var pageShortcuts = {
         explore: [
-          { page: "explore", labelVi: "330 Chuyên luận", labelEn: "330 Monographs" },
-          { page: "museum", sub: "studio3d", labelVi: "110 Mô hình 3D", labelEn: "110 3D Studios" },
-          { page: "paintings", labelVi: "72 Quốc họa", labelEn: "72 Paintings" },
+          { page: "explore", labelVi: "480 Chuyên luận", labelEn: "480 Monographs" },
+          { page: "museum", sub: "studio3d", labelVi: "212 Mô hình 3D", labelEn: "212 3D Studios" },
+          { page: "paintings", labelVi: "160 Quốc họa", labelEn: "160 Paintings" },
           { page: "regions", sub: "map4layer", labelVi: "Bản đồ 3D 34 Tỉnh", labelEn: "3D Map" }
         ],
         regions: [
@@ -417,7 +417,7 @@
       '        <span class="cce-v11-dot" aria-hidden="true"></span>' +
       '        <span>' + (enM ? "Field Fast-Track Mode" : "Tôi đang thực địa / Tra cứu nhanh") + '</span>' +
       '      </button>' +
-      '      <button type="button" class="cce-v11-cta-pill" data-action="nav" data-page="explore">' + (enM ? "330 Monographs →" : "330 Chuyên Luận →") + '</button>' +
+      '      <button type="button" class="cce-v11-cta-pill" data-action="nav" data-page="explore">' + (enM ? "480 Monographs →" : "480 Chuyên Luận →") + '</button>' +
       '    </div>' +
       '  </div>' +
       '  <div class="cce-v11-scroll-progress" aria-hidden="true"><span id="cce-v11-scroll-bar"></span></div>' +
@@ -505,12 +505,12 @@
     }
 
     var tiles = [
-      { code: "01", cls: "is-gold", titleVi: "Tiêu điểm & 330 Chuyên luận", titleEn: "330 Monographs Library", subVi: "Đọc khảo cứu sâu: Tô Tụng 1088, Thiên Công Khai Vật, Đường Luật & B2B", subEn: "Curated bilingual treatises across history, engineering, law, and craft", act: "go", page: "explore", sub: "" },
+      { code: "01", cls: "is-gold", titleVi: "Tiêu điểm & 480 Chuyên luận", titleEn: "480 Monographs Library", subVi: "Đọc khảo cứu sâu: Tô Tụng 1088, Thiên Công Khai Vật, Đường Luật & B2B", subEn: "Curated bilingual treatises across history, engineering, law, and craft", act: "go", page: "explore", sub: "" },
       { code: "02", cls: "is-crimson", titleVi: "Bản đồ Địa hình 3D 34 Tỉnh", titleEn: "Split 3D 34-Province Atlas", subVi: "34 ga cao tốc 12306, cửa khẩu Việt–Trung & danh mục 34 tỉnh", subEn: "Interactive 3D map with floating pins & synchronized directory", act: "jump-prov-3d", prov: "prov-beijing" },
       { code: "03", cls: "is-terracotta", titleVi: "Tìm Món Ngon & Danh Trà", titleEn: "Explore 8 Great Cuisines & Tea", subVi: "Lọc nhanh 64+ món Bát Đại Thái Hệ & Lục Đại Trà Loại theo hương vị", subEn: "Filter signature dishes and Gongfu teas by region and flavor", act: "jump-id", target: "v11-culinary-block" },
       { code: "04", cls: "is-jade", titleVi: "Tìm Thương hiệu Lão Tự Hiệu", titleEn: "Century Heritage Brands", subVi: "Đồng Nhân Đường 1669, Trần Lý Tế 1600, Hồ Khánh Dư Đường, Mao Đài", subEn: "Locate historic Chinese workshops & click straight to 3D map", act: "jump-id", target: "v11-brand-culinary-explorer" },
       { code: "05", cls: "is-indigo", titleVi: "60 Thẻ Giao tiếp & 12306", titleEn: "60 Show-to-Driver Cards", subVi: "Bật ngay 60 thẻ chữ Hán theo 6 tình huống cho tài xế, khách sạn, bảo tàng", subEn: "Instant 60-card Mandarin deck with native TTS audio across 6 topics", act: "open-driver", idx: 0 },
-      { code: "06", cls: "is-bronze", titleVi: "110 Mô hình WebGL 3D PBR", titleEn: "110 Interactive PBR 3D Models", subVi: "Tử Cấm Thành, 4 Quốc bảo, 72 cảnh PBR & 10 mô hình tách lớp 3D", subEn: "Explore museum bronzes, 72 PBR scenes, and 10 exploded 3D models", act: "go", page: "museum", sub: "studio3d" }
+      { code: "06", cls: "is-bronze", titleVi: "212 Mô hình WebGL 3D PBR", titleEn: "212 Interactive PBR 3D Models", subVi: "Tử Cấm Thành, 4 Quốc bảo, 72 cảnh PBR, 10 tách lớp & 102 tham số", subEn: "Explore museum bronzes, 72 PBR scenes, 10 cutaways, and 102 parametric models", act: "go", page: "museum", sub: "studio3d" }
     ];
 
     return (
@@ -676,14 +676,72 @@
     var pool = CURATED_DISHES.slice();
     var v12Cul = window.CCE_V12_LEXICON_CULINARY_SYNC && window.CCE_V12_LEXICON_CULINARY_SYNC.culinaryTea64;
     if (Array.isArray(v12Cul) && v12Cul.length) {
-      var dishImgs = [
-        "assets/images/articles/hero-chinese-cuisines.jpg",
-        "assets/images/articles/hero-chinese-banquet.jpg",
+      var teaImgs = [
         "assets/images/articles/hero-six-teas-gongfu.jpg",
         "assets/images/articles/hero-tea-culture.jpg",
         "assets/images/articles_v8/b26-lu-yu-tea.jpg",
-        "assets/images/articles_v8/tea-horse-caravan.jpg"
+        "assets/images/articles_v8/tea-horse-caravan.jpg",
+        "assets/images/editorial_v8/luyu-tea-classic.jpg",
+        "assets/images/editorial_v8/tea-chabaixi-whisking.jpg"
       ];
+      var dishFallbackImgs = [
+        "assets/images/articles/hero-chinese-cuisines.jpg",
+        "assets/images/articles/hero-chinese-banquet.jpg",
+        "assets/images/editorial_v8/eight-cuisines-sichuan.jpg",
+        "assets/images/editorial_v8/chinese-banquet-table.jpg",
+        "assets/images/editorial_v8/jiangsu-cuisine-tea.jpg"
+      ];
+      var EXACT_DISH_PHOTO = {
+        "cul-01": "assets/images/prov_items/shandong/d1.jpg",
+        "cul-02": "assets/images/prov_items/shandong/d2.jpg",
+        "cul-03": "assets/images/prov_items/shandong/d0.jpg",
+        "cul-04": "assets/images/prov_items/shandong/d3.jpg",
+        "cul-05": "assets/images/prov_items/shandong/d4.jpg",
+        "cul-06": "assets/images/articles/hero-chinese-cuisines.jpg",
+        "cul-07": "assets/images/prov_items/sichuan/d0.jpg",
+        "cul-08": "assets/images/prov_items/sichuan/d1.jpg",
+        "cul-09": "assets/images/prov_items/sichuan/d2.jpg",
+        "cul-10": "assets/images/prov_items/sichuan/d3.jpg",
+        "cul-11": "assets/images/editorial_v8/eight-cuisines-sichuan.jpg",
+        "cul-12": "assets/images/prov_items/sichuan/d4.jpg",
+        "cul-13": "assets/images/prov_items/guangdong/d0.jpg",
+        "cul-14": "assets/images/prov_items/guangdong/d3.jpg",
+        "cul-15": "assets/images/prov_items/guangdong/d4.jpg",
+        "cul-16": "assets/images/prov_items/guangdong/d1.jpg",
+        "cul-17": "assets/images/articles/hero-chinese-banquet.jpg",
+        "cul-18": "assets/images/prov_items/guangdong/d2.jpg",
+        "cul-19": "assets/images/prov_items/jiangsu/d0.jpg",
+        "cul-20": "assets/images/prov_items/jiangsu/d1.jpg",
+        "cul-21": "assets/images/prov_items/jiangsu/d2.jpg",
+        "cul-22": "assets/images/prov_items/jiangsu/d3.jpg",
+        "cul-23": "assets/images/prov_items/jiangsu/d4.jpg",
+        "cul-24": "assets/images/editorial_v8/chinese-banquet-table.jpg",
+        "cul-25": "assets/images/prov_items/fujian/d0.jpg",
+        "cul-26": "assets/images/prov_items/fujian/d2.jpg",
+        "cul-27": "assets/images/prov_items/fujian/d3.jpg",
+        "cul-28": "assets/images/prov_items/fujian/d4.jpg",
+        "cul-29": "assets/images/prov_items/fujian/d1.jpg",
+        "cul-30": "assets/images/articles/hero-chinese-banquet.jpg",
+        "cul-31": "assets/images/prov_items/zhejiang/d0.jpg",
+        "cul-32": "assets/images/prov_items/zhejiang/d1.jpg",
+        "cul-33": "assets/images/prov_items/zhejiang/d2.jpg",
+        "cul-34": "assets/images/prov_items/zhejiang/d3.jpg",
+        "cul-35": "assets/images/prov_items/zhejiang/d4.jpg",
+        "cul-36": "assets/images/editorial_v8/chinese-banquet-table.jpg",
+        "cul-37": "assets/images/prov_items/hunan/d0.jpg",
+        "cul-38": "assets/images/prov_items/hunan/d2.jpg",
+        "cul-39": "assets/images/prov_items/hunan/d1.jpg",
+        "cul-40": "assets/images/prov_items/hunan/d4.jpg",
+        "cul-41": "assets/images/articles/hero-chinese-cuisines.jpg",
+        "cul-42": "assets/images/prov_items/hunan/d3.jpg",
+        "cul-43": "assets/images/prov_items/anhui/d0.jpg",
+        "cul-44": "assets/images/prov_items/anhui/d1.jpg",
+        "cul-45": "assets/images/prov_items/anhui/d2.jpg",
+        "cul-46": "assets/images/prov_items/anhui/d3.jpg",
+        "cul-47": "assets/images/prov_items/anhui/d4.jpg",
+        "cul-48": "assets/images/editorial_v8/chinese-banquet-table.jpg"
+      };
+      var provSlot = Object.create(null);
       var provReg = function (pid) {
         if (/beijing|tianjin|shandong|hebei|shanxi|liaoning/.test(pid)) return "north";
         if (/zhejiang|jiangsu|shanghai|anhui|fujian|jiangxi/.test(pid)) return "jiangnan";
@@ -700,13 +758,26 @@
         seenD[c.nameZh] = true;
         var fp = String(c.flavorProfile || "").toLowerCase();
         var flv = c.kind === "tea" ? "tea" : (/cay|mala|tê/.test(fp) ? "mala" : (/quay|nướng|lẩu|hầm/.test(fp) ? "roast" : (/bánh|mì|điểm tâm/.test(fp) ? "dimsum" : "umami")));
+        var dishImg = "";
+        if (c.kind === "tea") {
+          dishImg = teaImgs[di % teaImgs.length];
+        } else if (EXACT_DISH_PHOTO[c.id]) {
+          dishImg = EXACT_DISH_PHOTO[c.id];
+        } else {
+          var slugP = String(c.provinceId || "beijing").replace(/^prov-/, "");
+          var pv = window.CCE_PROVINCE_ITEM_VISUALS && window.CCE_PROVINCE_ITEM_VISUALS[c.provinceId];
+          var dList = (pv && Array.isArray(pv.dishes) && pv.dishes.length) ? pv.dishes : null;
+          var idxSlot = provSlot[slugP] || 0;
+          provSlot[slugP] = idxSlot + 1;
+          dishImg = (dList && dList[idxSlot % dList.length]) ? dList[idxSlot % dList.length] : dishFallbackImgs[di % dishFallbackImgs.length];
+        }
         pool.push({
           id: c.id, reg: provReg(c.provinceId || ""), flavor: flv,
           zh: c.nameZh, py: c.pinyin, nameVi: c.nameVi, nameEn: c.nameEn,
           provId: c.provinceId || "prov-beijing", provVi: c.cityVi || c.schoolOrTeaClass,
           badgeVi: c.schoolOrTeaClass || (c.kind === "tea" ? "Danh Trà" : "Bát Đại Thái Hệ"),
           badgeEn: c.schoolOrTeaClass || c.kind,
-          img: dishImgs[di % dishImgs.length],
+          img: dishImg,
           noteVi: c.cookingOrFermentationTechVi || c.flavorProfile || "",
           noteEn: c.cookingOrFermentationTechEn || c.flavorProfile || ""
         });
@@ -942,11 +1013,11 @@
   function renderFooterQuickPills(enM) {
     var pills = [
       { act: "go", page: "regions", sub: "readiness", vi: "Cẩm nang Thực địa 12306 ↗", en: "12306 & Alipay Readiness ↗" },
-      { act: "go", page: "museum", sub: "studio3d", vi: "110 Mô hình 3D PBR ↗", en: "110 PBR 3D Models ↗" },
+      { act: "go", page: "museum", sub: "studio3d", vi: "212 Mô hình 3D PBR ↗", en: "212 PBR 3D Models ↗" },
       { act: "go", page: "business", sub: "laozihao", vi: "120 Lão Tự Hiệu ↗", en: "120 Heritage Brands ↗" },
       { act: "jump-prov-3d", prov: "prov-beijing", vi: "Bản đồ 3D 34 Tỉnh ↗", en: "Split 3D Atlas ↗" },
       { act: "article", targetId: "cross-border-b2b-contracts-cietac-viac", vi: "Pháp chế Hợp đồng B2B ↗", en: "B2B Contract Law ↗" },
-      { act: "go", page: "learning", sub: "quiz", vi: "Đấu trường 1.000 Câu Hỏi ↗", en: "1,000 Quiz Arena ↗" },
+      { act: "go", page: "learning", sub: "quiz", vi: "Đấu trường 2.000 Câu Hỏi ↗", en: "2,000 Quiz Arena ↗" },
       { act: "feedback", vi: "Đóng góp Ý kiến & Hiệu đính", en: "Reader Feedback" }
     ];
     return (
